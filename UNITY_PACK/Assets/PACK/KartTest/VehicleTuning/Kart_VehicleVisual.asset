@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3e69b77cd284ea28b7c8d4292581aac, type: 3}
+  m_Name: Kart_VehicleVisual
+  m_EditorClassIdentifier: Assembly-CSharp::PACK.KartTest.KartVehicleVisualConfig
+  vehiclePrefab: {fileID: 2777986130882173371, guid: 5b9f2478160586c4486a54ed34cc4ae8, type: 3}
+  forwardAxis: 1
+  uniformScale: 1
+  frontLeftWheelName: 
+  frontRightWheelName: 
+  rearLeftWheelName: 
+  rearRightWheelName: 
+  steeringWheelName: 
+  steeringWheelAxisLocal: {x: 0, y: 0, z: 0}
+  generateSteeringWheelIfMissing: 1
+  generatedSteeringWheelOffset: {x: 0, y: 0, z: 0}
+  generatedSteeringWheelScale: 1

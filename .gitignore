@@ -1,0 +1,82 @@
+# Unity-generated folders (Unity project lives in UNITY_PACK/)
+/UNITY_PACK/[Ll]ibrary/
+/UNITY_PACK/[Tt]emp/
+/UNITY_PACK/[Oo]bj/
+/UNITY_PACK/[Bb]uild/
+/UNITY_PACK/[Bb]uilds/
+/UNITY_PACK/[Ll]ogs/
+/UNITY_PACK/[Uu]ser[Ss]ettings/
+/UNITY_PACK/[Mm]emoryCaptures/
+/UNITY_PACK/[Rr]ecordings/
+/UNITY_PACK/ServerData/
+
+# Unity-generated files
+*.log
+*.blend1
+*.blend1.meta
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+mono_crash.*
+crashlytics-build.properties
+InitTestScene*.unity*
+
+# Unity-generated editor and IDE files
+.vs/
+.vscode/
+.idea/
+.gradle/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.DotSettings.user
+
+# Unity-generated plugins, caches, and test artifacts
+/UNITY_PACK/[Aa]ssets/Plugins/Editor/JetBrains*
+/UNITY_PACK/[Aa]ssets/StreamingAssets/aa*
+/UNITY_PACK/[Aa]ssets/AddressableAssetsData/link.xml*
+/UNITY_PACK/[Aa]ssets/Addressables_Temp*
+/UNITY_PACK/[Aa]ssets/AddressableAssetsData/*/*.bin*
+/UNITY_PACK/[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Flow/UnitOptions.db
+/UNITY_PACK/[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Flow/UnitOptions.db.meta
+/UNITY_PACK/[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Core/Property Providers
+/UNITY_PACK/[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Core/Property Providers.meta
+/UNITY_PACK/[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+/UNITY_PACK/[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Third-party Asset Store content (not redistributable in this public repo)
+/UNITY_PACK/[Aa]ssets/ithappy/
+/UNITY_PACK/[Aa]ssets/ithappy.meta
+
+# Build artifacts
+*.apk
+*.aab
+*.unitypackage
+*.unitypackage.meta
+*.app
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local environment and Cursor state
+.env
+.env.*
+!.env.example
+.cursor/
