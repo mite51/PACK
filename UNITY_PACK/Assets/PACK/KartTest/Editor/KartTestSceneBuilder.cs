@@ -38,6 +38,15 @@ namespace PACK.KartTest.Editor
         private const float TrackWidth = 10.0f;
         private const int TrackSegments = 96;
 
+        // Collision groups for the simulating cylinder wheels. The drivable surface goes in
+        // RoadCollisionGroup and each wheel in WheelCollisionGroup; KartWheelRoadFilter disables
+        // that pair at runtime so the road is not resolved twice (once by the tire model, once by
+        // the contact solver). These match the benchmark's scheme (road 1, wheel 2). Barriers and
+        // the chassis stay in the default group so wheels still hit obstacles and the chassis still
+        // hits the ground.
+        private const int RoadCollisionGroup = 1;
+        private const int WheelCollisionGroup = 2;
+
         private static readonly string[] WheelRoleSuffixes =
         {
             "wheelfl",
@@ -177,18 +186,27 @@ namespace PACK.KartTest.Editor
                 preservePreviousScene ? NewSceneMode.Additive : NewSceneMode.Single);
             SceneManager.SetActiveScene(scene);
 
+            // Only the single-player scene drives PhysX directly and can set up wheel/road filtering
+            // here; the networked scene runs its vehicles through UNDPWR's deterministic world, which
+            // owns collision-group setup and teardown, so it keeps the safe non-simulating wheels.
+            bool useSimulatingCylinderWheels = !networked;
+
             ConfigureLighting();
             if (!networked)
             {
                 CreateSimulationStepping();
+                CreateWheelRoadFilter();
             }
-            CreateTrack(physxScene, physxMaterial, asphalt, grass, white, red);
+            CreateTrack(
+                physxScene, physxMaterial, asphalt, grass, white, red,
+                useSimulatingCylinderWheels ? RoadCollisionGroup : PhysxCollisionGroups.DefaultGroup);
             KartBuildResult kart = CreateKart(
                 vehiclePrefab,
                 visualConfig,
                 vehicleInterior,
                 physxScene,
-                physxMaterial);
+                physxMaterial,
+                useSimulatingCylinderWheels);
             KartFollowCamera camera = CreateCamera(kart.VehicleRoot);
             if (networked)
             {
@@ -397,13 +415,25 @@ namespace PACK.KartTest.Editor
             simulation.AddComponent<PhysxResultFetcher>();
         }
 
+        private static void CreateWheelRoadFilter()
+        {
+            // Single-player only: this scene builds simulating cylinder wheels and drives PhysX
+            // directly, so it owns the wheel/road filter. The networked scene keeps non-simulating
+            // wheels and lets UNDPWR's deterministic world own collision-group setup and teardown.
+            // The table is process-global, so this is set once at scene load and reset on teardown.
+            GameObject filter = new GameObject("Kart_Wheel_Road_Filter");
+            KartWheelRoadFilter wheelFilter = filter.AddComponent<KartWheelRoadFilter>();
+            wheelFilter.roadGroup = RoadCollisionGroup;
+        }
+
         private static void CreateTrack(
             PhysxScene scene,
             PhysxMaterial physxMaterial,
             Material asphalt,
             Material grass,
             Material white,
-            Material red)
+            Material red,
+            int groundGroup)
         {
             GameObject root = new GameObject("OvalTrack_Environment");
 
@@ -414,7 +444,8 @@ namespace PACK.KartTest.Editor
                 new Vector3(128.0f, 0.6f, 80.0f),
                 grass,
                 scene,
-                physxMaterial);
+                physxMaterial,
+                groundGroup);
             ground.transform.SetParent(root.transform, true);
 
             Mesh ovalMesh = CreateOrUpdateOvalMesh();
@@ -664,7 +695,8 @@ namespace PACK.KartTest.Editor
             Vector3 size,
             Material visualMaterial,
             PhysxScene scene,
-            PhysxMaterial physxMaterial)
+            PhysxMaterial physxMaterial,
+            int collisionGroup = PhysxCollisionGroups.DefaultGroup)
         {
             GameObject box = CreateVisualBox(name, position, rotation, size, visualMaterial);
             box.SetActive(false);
@@ -672,6 +704,9 @@ namespace PACK.KartTest.Editor
             geometry.Size = size;
             PhysxShape shape = box.AddComponent<PhysxShape>();
             shape.Material = physxMaterial;
+            // Set the group before the actor activates and creates the native shape; the shape reads
+            // its filter data once at creation and rejects a later change.
+            shape.CollisionGroup = collisionGroup;
             PhysxStaticRigidActor actor = box.AddComponent<PhysxStaticRigidActor>();
             actor.Scene = scene;
             box.SetActive(true);
@@ -683,7 +718,8 @@ namespace PACK.KartTest.Editor
             KartVehicleVisualConfig visualConfig,
             Material vehicleInteriorMaterial,
             PhysxScene scene,
-            PhysxMaterial physxMaterial)
+            PhysxMaterial physxMaterial,
+            bool useSimulatingCylinderWheels)
         {
             GameObject vehicleRoot = new GameObject("Kart_PhysX_Vehicle");
             vehicleRoot.SetActive(false);
@@ -816,7 +852,8 @@ namespace PACK.KartTest.Editor
                     i >= 2,
                     wheelAsset,
                     tireAsset,
-                    suspensionAsset);
+                    suspensionAsset,
+                    useSimulatingCylinderWheels);
             }
 
             PhysxBoxGeometry chassisGeometry = vehicleRoot.AddComponent<PhysxBoxGeometry>();
@@ -1353,7 +1390,8 @@ namespace PACK.KartTest.Editor
             bool handbrake,
             PhysxVehicleWheel wheelAsset,
             PhysxVehicleTire tireAsset,
-            PhysxVehicleSuspension suspensionAsset)
+            PhysxVehicleSuspension suspensionAsset,
+            bool useSimulatingCylinderWheels)
         {
             GameObject pivotObject = new GameObject($"Kart_Wheel_{role}_PhysicsPivot");
             Transform pivot = pivotObject.transform;
@@ -1378,6 +1416,17 @@ namespace PACK.KartTest.Editor
             attachment.isHandbrake = handbrake;
             attachment.travelDirectionLocal = Vector3.down;
             attachment.wheelVisual = pivot;
+            if (useSimulatingCylinderWheels)
+            {
+                // Exercise the true-cylinder wheel path: a cylinder does not chatter as it spins the
+                // way the cooked prism's facets do. It simulates, so it must be filtered off the
+                // drivable surface (KartWheelRoadFilter disables WheelCollisionGroup vs
+                // RoadCollisionGroup) while still colliding with barriers and other obstacles left in
+                // the default group.
+                attachment.geometryMode = PxwVehicleWheelGeometryMode.Cylinder;
+                attachment.isSimulationShape = true;
+                attachment.collisionGroup = WheelCollisionGroup;
+            }
             return attachment;
         }
 

@@ -154,13 +154,14 @@ MonoBehaviour:
   warmupSeconds: 4
   measurementSeconds: 10
   exportCsv: 1
-  quitOnComplete: 0
+  quitOnComplete: 1
   pauseEditorOnComplete: 1
-  tickRate: 60
+  tickRate: 30
   solverPositionIterations: 8
   solverVelocityIterations: 2
   snapshotHistoryTicks: 64
   layout: 0
+  vehiclePrefab: {fileID: 0}
   showVehicleMeshes: 1
   followVehiclePack: 1
   spawnHeight: 2

@@ -26,11 +26,14 @@ namespace PACK.Benchmarks
             s_initialised = true;
         }
 
-        public static IntPtr CreateStaticBox(Vector3 position, Vector3 halfExtents)
+        public static IntPtr CreateStaticBox(Vector3 position, Vector3 halfExtents, int collisionGroup = 0)
         {
             EnsureInitialised();
             IntPtr geometry = Physx.CreateBoxGeometry(halfExtents.x, halfExtents.y, halfExtents.z);
             IntPtr shape = Physx.CreateShape(geometry, s_material, true);
+            // Assign the shape's simulation group so simulating vehicle wheels can be filtered
+            // off the drivable surface via PhysxCollisionGroups.
+            Physx.SetShapeSimulationFilterData(shape, (uint)collisionGroup, 0u, 0u, 0u);
             PxTransformData pose = new PxTransformData(position, Quaternion.identity);
             return Physx.CreateStaticRigidActor(IntPtr.Zero, ref pose, shape);
         }

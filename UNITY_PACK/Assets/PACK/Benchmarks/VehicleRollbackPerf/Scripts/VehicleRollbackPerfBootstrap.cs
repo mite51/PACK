@@ -5,6 +5,7 @@ using System.IO;
 using System.Text;
 using UnityEngine;
 using PhysX5ForUnity;
+using PACK.KartTest;
 using UNDPWR.Core;
 using UNDPWR.Interop;
 using UNDPWR.Net;
@@ -72,6 +73,10 @@ namespace PACK.Benchmarks
         [Header("Scenario")]
         public VehicleRollbackPerfLayout layout = VehicleRollbackPerfLayout.DistributedLanes;
 
+        [Tooltip("Authored vehicle prefab (a PhysxVehicle with PhysxVehicleWheelAttachment children) to " +
+                 "spawn per racer. Leave empty to build the procedural benchmark vehicle instead.")]
+        public GameObject vehiclePrefab;
+
         [Tooltip("Create presentation-only kart meshes, ground markings, camera, and lighting.")]
         public bool showVehicleMeshes = true;
 
@@ -84,6 +89,18 @@ namespace PACK.Benchmarks
 
         private const uint GroundId = 1u;
         private const uint FirstVehicleId = 100u;
+        private const int RoadCollisionGroup = 1;
+        // PhysX Vehicle2 defines eAUTOMATIC_GEAR as the unsigned sentinel 0xFF.
+        private const int AutomaticGear = 0xFF;
+        // PxVehicleDirectDriveTransmissionCommandState::Enum { eREVERSE = 0, eNEUTRAL, eFORWARD }.
+        // The state zero-initialises to eREVERSE, so a direct-drive vehicle must be commanded
+        // into eFORWARD or throttle drives it backwards.
+        private const int DirectDriveForwardGear = 2;
+        // The procedural direct-drive rig reaches a realistic pace at part throttle, which is the
+        // tuning the perf budget was calibrated against. The heavier authored prefab (engine, clutch,
+        // autobox) only keeps up when floored, so it gets its own near-full throttle.
+        private const float ProceduralThrottle = 0.68f;
+        private const float PrefabThrottle = 0.98f;
         private static readonly SimAuthoritativeEvent[] NoEvents = new SimAuthoritativeEvent[0];
 
         private SimConfig _config;
@@ -94,8 +111,11 @@ namespace PACK.Benchmarks
         private bool[] _registered;
         private uint[] _playerIds;
         private Transform _vehicleRoot;
+        private Transform _prefabStagingRoot;
         private Camera _benchmarkCamera;
         private Vector3 _cameraOffset;
+        private float _maxThrottle = ProceduralThrottle;
+        private int _groundGroup;
         private int _simulationStepBudget;
         private int _wallTick;
         private bool _tornDown;
@@ -153,6 +173,10 @@ namespace PACK.Benchmarks
             _config.SnapshotHistory = snapshotHistoryTicks;
             _config.Backend = SimBackendMode.Cpu;
 
+            // A provided prefab is the heavier authored vehicle; the procedural fallback is the
+            // lighter rig the budget was tuned for, so each drives at its own throttle.
+            _maxThrottle = vehiclePrefab != null ? PrefabThrottle : ProceduralThrottle;
+
             _world = new DeterministicWorld(_config);
             PackBenchmarkActors.EnsureInitialised();
             _boundScene = SimActorBridge.CreateWorldScene(_world);
@@ -184,6 +208,25 @@ namespace PACK.Benchmarks
                 "sleep disabled, target p99 {5:F2} ms, warm-up {6} frames, measure {7} frames.",
                 racerCount, layout, rollbackDepth, _simulationStepBudget, tickRate,
                 targetRollbackP99Ms, _warmupFramesRemaining, _measurementFrameTarget));
+
+            Debug.Log(string.Format(
+                CultureInfo.InvariantCulture,
+                "[PACK VehicleRollbackPerf] Vehicle source: {0} ({1}), drive {2}, base throttle {3:F2}, " +
+                "ground collision group {4}.",
+                VehicleSource, VehiclePrefabName, DriveTypeLabel, _maxThrottle, _groundGroup));
+
+            // The prefab and procedural rigs are different vehicles driven at different throttles, so a
+            // prefab run's step-cost numbers are not comparable to the procedural p99 baseline.
+            if (UsesPrefabVehicle)
+            {
+                Debug.LogWarning(string.Format(
+                    CultureInfo.InvariantCulture,
+                    "[PACK VehicleRollbackPerf] Prefab vehicle run: base throttle {0:F2} vs the " +
+                    "procedural baseline's {1:F2}, plus a different drivetrain and wheel collision " +
+                    "topology. Treat its p99 as its own baseline, not a regression against the " +
+                    "procedural target.",
+                    PrefabThrottle, ProceduralThrottle));
+            }
         }
 
         private void BuildScenario()
@@ -203,10 +246,20 @@ namespace PACK.Benchmarks
             float groundHalfX = halfWidth + travelMargin;
             float groundHalfZ = halfLength + travelMargin;
 
+            // Only the authored prefab needs the road on a dedicated group for wheel filtering; the
+            // procedural rig keeps the default group so its scenario matches the tuned baseline.
+            _groundGroup = vehiclePrefab != null ? RoadCollisionGroup : 0;
             IntPtr ground = PackBenchmarkActors.CreateStaticBox(
                 new Vector3(0.0f, -0.5f, 0.0f),
-                new Vector3(groundHalfX, 0.5f, groundHalfZ));
+                new Vector3(groundHalfX, 0.5f, groundHalfZ),
+                _groundGroup);
             _world.Register(GroundId, ground, SimHandleKind.RigidStatic);
+
+            // The process-global collision group table must be configured before the engine is
+            // initialised, because it is folded into the construction hash. A simulating vehicle
+            // wheel resolves the road twice unless its group is filtered off the drivable surface,
+            // so read the authored wheel groups straight off the prefab and suppress each pair.
+            ConfigureWheelCollisionFiltering();
 
             if (showVehicleMeshes)
             {
@@ -259,8 +312,10 @@ namespace PACK.Benchmarks
                 Vector3 spawn = new Vector3(x, spawnHeight, z);
                 Quaternion rotation = Quaternion.identity;
 
-                PhysxVehicle vehicle = PackBenchmarkVehicleBuilder.Build(
-                    _boundScene, _vehicleRoot, i, spawn, rotation, showVehicleMeshes);
+                PhysxVehicle vehicle = vehiclePrefab != null
+                    ? SpawnFromPrefab(i, spawn, rotation)
+                    : PackBenchmarkVehicleBuilder.Build(
+                        _boundScene, _vehicleRoot, i, spawn, rotation, showVehicleMeshes);
                 if (vehicle == null || !vehicle.IsFinalized)
                 {
                     throw new InvalidOperationException(
@@ -275,6 +330,87 @@ namespace PACK.Benchmarks
                 _vehicles[i] = vehicle;
                 _playerIds[i] = (uint)(i + 1);
             }
+        }
+
+        private void ConfigureWheelCollisionFiltering()
+        {
+            if (vehiclePrefab == null)
+            {
+                return;
+            }
+
+            foreach (PhysxVehicleWheelAttachment wheel in
+                     vehiclePrefab.GetComponentsInChildren<PhysxVehicleWheelAttachment>(true))
+            {
+                if (wheel.isSimulationShape)
+                {
+                    PhysxCollisionGroups.SetPairCollides(wheel.collisionGroup, RoadCollisionGroup, false);
+                }
+            }
+        }
+
+        private PhysxVehicle SpawnFromPrefab(int racerIndex, Vector3 spawnPosition, Quaternion spawnRotation)
+        {
+            // Instantiate under an inactive holder so the prefab's own Awake/OnEnable do not run and
+            // build a native vehicle against its authored scene before we rebind it to the world.
+            if (_prefabStagingRoot == null)
+            {
+                GameObject staging = new GameObject("Prefab Staging (inactive)");
+                staging.transform.SetParent(_vehicleRoot, false);
+                staging.SetActive(false);
+                _prefabStagingRoot = staging.transform;
+            }
+
+            GameObject instance = Instantiate(vehiclePrefab, _prefabStagingRoot);
+            instance.name = string.Format("Racer {0:000}", racerIndex + 1);
+
+            PhysxVehicle vehicle = instance.GetComponent<PhysxVehicle>();
+            if (vehicle == null)
+            {
+                throw new InvalidOperationException(
+                    "vehiclePrefab has no PhysxVehicle component on its root.");
+            }
+
+            vehicle.Scene = _boundScene;
+            vehicle.externalSceneMembership = true;
+
+            // Strip the standalone kart driver: its FixedUpdate calls vehicle.SetCommands, which
+            // fights SimVehicleCommands.Apply, and its reset/OnGUI behaviour is meaningless here.
+            // Destroy immediately while inactive so it never receives an Awake on activation.
+            foreach (KartTestController controller in instance.GetComponentsInChildren<KartTestController>(true))
+            {
+                DestroyImmediate(controller);
+            }
+
+            // The prefab carries an inactive gameplay Camera child; the benchmark drives its own.
+            foreach (Camera camera in instance.GetComponentsInChildren<Camera>(true))
+            {
+                DestroyImmediate(camera.gameObject);
+            }
+
+            if (!showVehicleMeshes)
+            {
+                Transform visual = instance.transform.Find("Kart_Visual_Car_01");
+                if (visual != null)
+                {
+                    visual.gameObject.SetActive(false);
+                }
+            }
+
+            instance.transform.SetPositionAndRotation(spawnPosition, spawnRotation);
+
+            // Reparenting onto the active racer root activates the instance, letting PhysxVehicle
+            // build its native vehicle against the bound world scene.
+            instance.transform.SetParent(_vehicleRoot, true);
+
+            if (vehicle.IsFinalized)
+            {
+                IntPtr chassis = Physx.GetVehicleActor(vehicle.VehiclePtr);
+                PxTransformData pose = new PxTransformData(spawnPosition, spawnRotation);
+                Physx.SetRigidActorPose(chassis, ref pose, false);
+            }
+
+            return vehicle;
         }
 
         private void ReleaseRegistration(int index)
@@ -302,7 +438,23 @@ namespace PACK.Benchmarks
                 PhysxVehicle vehicle = _vehicles[i];
                 if (vehicle != null)
                 {
-                    SimVehicleCommands.Apply(vehicle, inputs[i]);
+                    SimVehicleCommand command = SimVehicleCommands.Decode(inputs[i]);
+                    // Both drive types zero-initialise their gear to reverse, so throttle drives a
+                    // freshly built vehicle backwards unless it is commanded into a forward gear.
+                    // Engine drive uses the automatic-gear sentinel; direct drive uses eFORWARD.
+                    if (vehicle.driveType == PhysxVehicle.VehicleDriveType.Engine)
+                    {
+                        command.HasTransmission = true;
+                        command.TargetGear = AutomaticGear;
+                        command.Clutch = 0.0f;
+                    }
+                    else if (vehicle.driveType == PhysxVehicle.VehicleDriveType.Direct)
+                    {
+                        command.HasTransmission = true;
+                        command.TargetGear = DirectDriveForwardGear;
+                        command.Clutch = 0.0f;
+                    }
+                    SimVehicleCommands.Apply(vehicle, command);
                 }
             }
         }
@@ -381,13 +533,15 @@ namespace PACK.Benchmarks
             _engine.SubmitAuthoritativeFrame(frame);
         }
 
-        private static SimInput MakeInput(uint playerId, int tick, int slot)
+        private SimInput MakeInput(uint playerId, int tick, int slot)
         {
             SimInput input = SimInput.Neutral(playerId, tick);
             int phase = PositiveModulo(tick + slot * 11, 120);
             int triangle = phase <= 60 ? phase : 120 - phase;
             input.AxisZ = (triangle - 30) / 120.0f;
-            input.AxisW = 0.68f + ((tick + slot) & 1) * 0.02f;
+            // Base throttle is per-vehicle (procedural vs authored prefab); the small alternating
+            // jitter keeps the throttle input changing every tick for a touch of extra variance.
+            input.AxisW = _maxThrottle + ((tick + slot) & 1) * 0.02f;
             return input;
         }
 
@@ -528,6 +682,28 @@ namespace PACK.Benchmarks
             get { return IsResultValid && _finalTotal.P99 <= targetRollbackP99Ms; }
         }
 
+        // Scenario provenance, reported at startup and in the CSV so a prefab run is never mistaken
+        // for the procedural baseline: the two use different drivetrains, collision topology and base
+        // throttle, so their step-cost numbers are not a controlled comparison against each other or
+        // against the historical procedural p99 target.
+        private bool UsesPrefabVehicle { get { return vehiclePrefab != null; } }
+        private string VehicleSource { get { return UsesPrefabVehicle ? "prefab" : "procedural"; } }
+        private string VehiclePrefabName { get { return UsesPrefabVehicle ? vehiclePrefab.name : "none"; } }
+
+        private string DriveTypeLabel
+        {
+            get
+            {
+                if (!UsesPrefabVehicle)
+                {
+                    // The procedural rig is a direct-drive vehicle (see DirectDriveForwardGear).
+                    return "Direct";
+                }
+                PhysxVehicle authored = vehiclePrefab.GetComponent<PhysxVehicle>();
+                return authored != null ? authored.driveType.ToString() : "Unknown";
+            }
+        }
+
         private void ExportCsv()
         {
             try
@@ -545,7 +721,8 @@ namespace PACK.Benchmarks
                 StringBuilder csv = new StringBuilder(2048 + _frameSamples.Count * 256);
                 csv.AppendLine(
                     "timestamp_utc,unity_version,platform,operating_system,processor,processor_count," +
-                    "system_memory_mb,graphics_device,layout,racer_count,rollback_depth,step_budget," +
+                    "system_memory_mb,graphics_device,layout,vehicle_source,vehicle_prefab,drive_type," +
+                    "base_throttle,ground_group,racer_count,rollback_depth,step_budget," +
                     "tick_rate,solver_position_iterations,solver_velocity_iterations,snapshot_history_ticks," +
                     "snapshot_bytes,managed_snapshot_bytes,snapshot_history_bytes,target_p99_ms," +
                     "sample_index,actual_steps,callback_steps,replay_length,budget_exhausted,total_ms," +
@@ -557,6 +734,9 @@ namespace PACK.Benchmarks
                 string processor = Csv(SystemInfo.processorType);
                 string graphics = Csv(SystemInfo.graphicsDeviceName);
                 string layoutName = Csv(layout.ToString());
+                string vehicleSource = Csv(VehicleSource);
+                string vehiclePrefabName = Csv(VehiclePrefabName);
+                string driveType = Csv(DriveTypeLabel);
                 string valid = IsResultValid ? "1" : "0";
                 string pass = BenchmarkPassed ? "1" : "0";
 
@@ -566,10 +746,11 @@ namespace PACK.Benchmarks
                     double meanStep = sample.StepCount > 0 ? sample.SimMs / sample.StepCount : 0.0;
                     csv.AppendFormat(
                         CultureInfo.InvariantCulture,
-                        "{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15}," +
-                        "{16},{17},{18},{19:R},{20},{21},{22},{23},{24},{25:R},{26:R},{27:R},{28:R},{29},{30}\n",
+                        "{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12:R},{13},{14},{15},{16},{17}," +
+                        "{18},{19},{20},{21},{22},{23},{24:R},{25},{26},{27},{28},{29},{30:R},{31:R},{32:R},{33:R},{34},{35}\n",
                         timestamp, unity, platform, operatingSystem, processor, SystemInfo.processorCount,
-                        SystemInfo.systemMemorySize, graphics, layoutName, racerCount, rollbackDepth,
+                        SystemInfo.systemMemorySize, graphics, layoutName, vehicleSource, vehiclePrefabName,
+                        driveType, _maxThrottle, _groundGroup, racerCount, rollbackDepth,
                         _simulationStepBudget, tickRate, solverPositionIterations, solverVelocityIterations,
                         snapshotHistoryTicks, _snapshotBytes, _managedSnapshotBytes, _snapshotHistoryBytes,
                         targetRollbackP99Ms, sample.Index, sample.StepCount, sample.CallbackStepCount,
@@ -661,6 +842,13 @@ namespace PACK.Benchmarks
             int y = 34;
             Label(ref y, string.Format("Phase:                  {0} {1}", _phase, PhaseProgress));
             Label(ref y, string.Format("Scenario:               {0}", layout));
+            Label(ref y, string.Format(
+                "Vehicle:                {0} ({1}), drive {2}, throttle {3:F2}",
+                VehicleSource, VehiclePrefabName, DriveTypeLabel, _maxThrottle));
+            if (UsesPrefabVehicle)
+            {
+                Label(ref y, "  (prefab run: not comparable to the procedural p99 baseline)");
+            }
             Label(ref y, string.Format("Awake vehicles:         {0} (sleep disabled)", racerCount));
             Label(ref y, string.Format("Rollback:               {0} ticks => {1} required steps", rollbackDepth, _simulationStepBudget));
             Label(ref y, string.Format("Actual replay / steps:  {0} / {1}", _engine.LastReplayLength, _lastFrameStepCount));
@@ -797,6 +985,10 @@ namespace PACK.Benchmarks
                 return;
             }
             _tornDown = true;
+
+            // The collision group table is process-global and outlives this world, so restore the
+            // all-pairs-collide default rather than leaking this session's wheel filtering.
+            PhysxCollisionGroups.ResetToDefault();
 
             if (_engine != null)
             {
