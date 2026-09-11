@@ -13,6 +13,13 @@ namespace PACK.KartTest
     public sealed class KartPhysxSimulationDriver : MonoBehaviour
     {
         private const string DebugInfoPrefix = "PhysX Error [1]";
+        private KartTestController[] _controllers;
+        private void Start()
+        {
+            Time.fixedDeltaTime = 1f / KartStats.TickRate;
+            Time.maximumDeltaTime = 12f / KartStats.TickRate;
+            _controllers = FindObjectsByType<KartTestController>();
+        }
 
         private void FixedUpdate()
         {
@@ -34,7 +41,13 @@ namespace PACK.KartTest
                 }
             }
 
+            Physx.StepPhysicsFetchResults();
+            foreach (var controller in _controllers)
+                if (controller != null && controller.isActiveAndEnabled) controller.BeforePhysicsStep(Time.fixedDeltaTime);
             Physx.StepPhysicsStart(Time.fixedDeltaTime);
+            Physx.StepPhysicsFetchResults();
+            foreach (var controller in _controllers)
+                if (controller != null && controller.isActiveAndEnabled) controller.AfterPhysicsStep();
         }
     }
 }

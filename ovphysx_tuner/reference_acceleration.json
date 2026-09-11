@@ -1,0 +1,32 @@
+[
+  {
+    "acceleration": 0.0,
+    "engine_peak_torque_nm": 34.40821256038646,
+    "zero_to_40_s": 3.759512773369787,
+    "zero_to_60_s": 6.078976798813762,
+    "zero_to_95pct_top_s": 6.920499739674305,
+    "zero_to_near_top_s": 7.271785589894572,
+    "near_top_threshold_kph": 69.0,
+    "steady_speed_kph": 69.49706477267587
+  },
+  {
+    "acceleration": 0.5,
+    "engine_peak_torque_nm": 61.28962862318839,
+    "zero_to_40_s": 2.0151078389806036,
+    "zero_to_60_s": 3.134924101493568,
+    "zero_to_95pct_top_s": 3.519756384677421,
+    "zero_to_near_top_s": 3.6784357643920575,
+    "near_top_threshold_kph": 69.0,
+    "steady_speed_kph": 69.63308516405458
+  },
+  {
+    "acceleration": 1.0,
+    "engine_peak_torque_nm": 88.1710446859903,
+    "zero_to_40_s": 1.3925301123715836,
+    "zero_to_60_s": 2.1385399510206615,
+    "zero_to_95pct_top_s": 2.3927657641233786,
+    "zero_to_near_top_s": 2.4978717170444265,
+    "near_top_threshold_kph": 69.0,
+    "steady_speed_kph": 69.71101369636342
+  }
+]

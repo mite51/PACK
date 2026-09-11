@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 569354cf23df45f9a5266515f03ed2a1, type: 3}
   m_Name: PhysXVehicleTireFrictionTable
   m_EditorClassIdentifier: PhysX5ForUnity::PhysX5ForUnity.PhysxVehicleTireFrictionTable
-  defaultFriction: 1
+  defaultFriction: 1.2
   entries: []

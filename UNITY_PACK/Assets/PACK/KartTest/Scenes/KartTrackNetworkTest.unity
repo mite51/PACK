@@ -421,7 +421,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ca0e4d58d9ba4644a1bab1eaf2e7847, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PACK.KartTest.KartFollowCamera
-  target: {fileID: 1906197789}
+  target: {fileID: 0}
   localOffset: {x: 0, y: 3, z: -5.8}
   localLookAtOffset: {x: 0, y: 0.35, z: 1.2}
   positionSmoothTime: 0.18
@@ -3207,6 +3207,78 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 169127709}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &178304395
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6550234887429332220, guid: eb2f7ed68c797d141bcf5fbc5f6ba55a, type: 3}
+      propertyPath: m_Name
+      value: Kart_PhysX_Vehicle
+      objectReference: {fileID: 0}
+    - target: {fileID: 6550234887429332220, guid: eb2f7ed68c797d141bcf5fbc5f6ba55a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8038056179562827021, guid: eb2f7ed68c797d141bcf5fbc5f6ba55a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8038056179562827021, guid: eb2f7ed68c797d141bcf5fbc5f6ba55a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.0851325
+      objectReference: {fileID: 0}
+    - target: {fileID: 8038056179562827021, guid: eb2f7ed68c797d141bcf5fbc5f6ba55a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 8038056179562827021, guid: eb2f7ed68c797d141bcf5fbc5f6ba55a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 8038056179562827021, guid: eb2f7ed68c797d141bcf5fbc5f6ba55a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8038056179562827021, guid: eb2f7ed68c797d141bcf5fbc5f6ba55a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 8038056179562827021, guid: eb2f7ed68c797d141bcf5fbc5f6ba55a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8038056179562827021, guid: eb2f7ed68c797d141bcf5fbc5f6ba55a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8038056179562827021, guid: eb2f7ed68c797d141bcf5fbc5f6ba55a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8038056179562827021, guid: eb2f7ed68c797d141bcf5fbc5f6ba55a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: eb2f7ed68c797d141bcf5fbc5f6ba55a, type: 3}
+--- !u!114 &178304396 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4736855541180009883, guid: eb2f7ed68c797d141bcf5fbc5f6ba55a, type: 3}
+  m_PrefabInstance: {fileID: 178304395}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d85d44d9a8d46409222d8b06ecfb3f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhysX5ForUnity::PhysX5ForUnity.PhysxVehicle
 --- !u!1 &179021564
 GameObject:
   m_ObjectHideFlags: 0
@@ -3461,10 +3533,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 390ed11b49c687a41b3865f0d29f2331, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PACK.KartTest.Network.KartNetworkBootstrap
-  tickRate: 60
+  tickRate: 120
   sessionSeed: 1
   maxPlayers: 8
-  vehicleTemplate: {fileID: 1906197790}
+  vehicleTemplate: {fileID: 178304396}
   followCamera: {fileID: 12868608}
   startPosition: {x: 0, y: 1.0851325, z: 20}
   startEulerAngles: {x: -0, y: 90, z: 0}
@@ -7491,63 +7563,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 471643578}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1001 &472651132
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3474209003950005531, guid: d23a3c600e5dbd6469569bbd817c0b89, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3474209003950005531, guid: d23a3c600e5dbd6469569bbd817c0b89, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.0851325
-      objectReference: {fileID: 0}
-    - target: {fileID: 3474209003950005531, guid: d23a3c600e5dbd6469569bbd817c0b89, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 3474209003950005531, guid: d23a3c600e5dbd6469569bbd817c0b89, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 3474209003950005531, guid: d23a3c600e5dbd6469569bbd817c0b89, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3474209003950005531, guid: d23a3c600e5dbd6469569bbd817c0b89, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 3474209003950005531, guid: d23a3c600e5dbd6469569bbd817c0b89, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3474209003950005531, guid: d23a3c600e5dbd6469569bbd817c0b89, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3474209003950005531, guid: d23a3c600e5dbd6469569bbd817c0b89, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3474209003950005531, guid: d23a3c600e5dbd6469569bbd817c0b89, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6328676239617441623, guid: d23a3c600e5dbd6469569bbd817c0b89, type: 3}
-      propertyPath: m_Name
-      value: Kart_PhysX_Vehicle
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: d23a3c600e5dbd6469569bbd817c0b89, type: 3}
 --- !u!1 &477892207
 GameObject:
   m_ObjectHideFlags: 0
@@ -29513,22 +29528,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1902326398}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &1906197789 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3474209003950005531, guid: d23a3c600e5dbd6469569bbd817c0b89, type: 3}
-  m_PrefabInstance: {fileID: 472651132}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1906197790 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6078842352023827196, guid: d23a3c600e5dbd6469569bbd817c0b89, type: 3}
-  m_PrefabInstance: {fileID: 472651132}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d85d44d9a8d46409222d8b06ecfb3f6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PhysX5ForUnity::PhysX5ForUnity.PhysxVehicle
 --- !u!1 &1907341761
 GameObject:
   m_ObjectHideFlags: 0
@@ -32190,6 +32189,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 928533473}
   - {fileID: 1573517032}
-  - {fileID: 472651132}
   - {fileID: 12868611}
   - {fileID: 181020221}
+  - {fileID: 178304395}

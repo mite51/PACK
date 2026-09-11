@@ -22,7 +22,7 @@ namespace PACK.KartTest.Network
         private const uint FirstTrackStableId = 100u;
 
         [Header("Simulation")]
-        [Range(30, 120)] public int tickRate = 60;
+        public int tickRate = KartStats.TickRate;
         public uint sessionSeed = 1u;
         [Range(2, 8)] public int maxPlayers = 8;
 
@@ -71,7 +71,7 @@ namespace PACK.KartTest.Network
 
             maxPlayers = Mathf.Clamp(maxPlayers, 2, 8);
             _config = SimConfig.Deterministic;
-            _config.TickRate = Mathf.Clamp(tickRate, 30, 120);
+            _config.TickRate = tickRate = KartStats.TickRate;
             _config.SnapshotHistory = 64;
             _world = new DeterministicWorld(_config);
             _boundScene = SimActorBridge.CreateWorldScene(_world);
@@ -183,6 +183,7 @@ namespace PACK.KartTest.Network
                 }
 
                 KartTestController controller = root.GetComponent<KartTestController>();
+                KartNativeAdapter.ConfigureChassis(vehicle);
                 if (controller != null)
                 {
                     controller.enabled = false;

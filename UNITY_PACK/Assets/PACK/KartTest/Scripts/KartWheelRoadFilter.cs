@@ -39,7 +39,7 @@ namespace PACK.KartTest
             }
 
             PhysxVehicleWheelAttachment[] wheels = FindObjectsByType<PhysxVehicleWheelAttachment>(
-                FindObjectsInactive.Include, FindObjectsSortMode.None);
+                FindObjectsInactive.Include);
             foreach (PhysxVehicleWheelAttachment wheel in wheels)
             {
                 if (wheel.isSimulationShape && PhysxCollisionGroups.IsValidGroup(wheel.collisionGroup))

@@ -1,0 +1,14 @@
+{
+  "model_version": 1,
+  "stats": {
+    "engine_cc": 100,
+    "top_speed": 0.5,
+    "acceleration": 1.0,
+    "braking": 0.5,
+    "steering": 0.5,
+    "grip": 1.0,
+    "drift": 0.5,
+    "boost": 0.5,
+    "assists": 1.0
+  }
+}

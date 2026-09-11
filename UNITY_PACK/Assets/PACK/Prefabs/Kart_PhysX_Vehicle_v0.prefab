@@ -960,8 +960,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PhysX5ForUnity::PhysX5ForUnity.PhysxVehicleWheelAttachment
   wheel: {fileID: 11400000, guid: 62c12251d364cdc489b83759d6e0f589, type: 2}
-  tire: {fileID: 11400000, guid: 68d9997e42881b14b8ca0bd886a45ffd, type: 2}
-  suspension: {fileID: 11400000, guid: 690b2a9feee770d4a9cbf4175766db45, type: 2}
+  tire: {fileID: 11400000, guid: 3f9d2a1b7c6e5048a2b3c4d5e6f70819, type: 2}
+  suspension: {fileID: 11400000, guid: 7ea1c0de5b3f4a2c9d1e6f8a0b2c4d6e, type: 2}
   axle: 1
   indexInAxle: 1
   isDriven: 1
@@ -1367,8 +1367,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PhysX5ForUnity::PhysX5ForUnity.PhysxVehicleWheelAttachment
   wheel: {fileID: 11400000, guid: 62c12251d364cdc489b83759d6e0f589, type: 2}
-  tire: {fileID: 11400000, guid: 68d9997e42881b14b8ca0bd886a45ffd, type: 2}
-  suspension: {fileID: 11400000, guid: 690b2a9feee770d4a9cbf4175766db45, type: 2}
+  tire: {fileID: 11400000, guid: 3f9d2a1b7c6e5048a2b3c4d5e6f70819, type: 2}
+  suspension: {fileID: 11400000, guid: 7ea1c0de5b3f4a2c9d1e6f8a0b2c4d6e, type: 2}
   axle: 1
   indexInAxle: 0
   isDriven: 1
@@ -1580,7 +1580,7 @@ GameObject:
   - component: {fileID: 6078842352023827196}
   - component: {fileID: 2584042088629942546}
   m_Layer: 0
-  m_Name: Kart_PhysX_Vehicle
+  m_Name: Kart_PhysX_Vehicle_v0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1616,16 +1616,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 6328676239617441623}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e13bf0806df505e448fb2b33f99fb33b, type: 3}
+  m_Script: {fileID: 11500000, guid: 2d1731f8a8e541c4da2fb5d60d888d25, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PhysX5ForUnity::PhysX5ForUnity.PhysxTriangleMeshGeometry
-  m_mesh: {fileID: 6151557186590063269, guid: 23768ee43b9e44441b15cbc6f51afb6d, type: 3}
-  m_isConvex: 1
-  m_buildGpuData: 1
-  m_sdfSpacing: 0
-  m_sdfSubgridSize: 6
-  m_bitsPerSdfSubgridPixel: 0
-  m_drawWireFrame: 0
+  m_EditorClassIdentifier: PhysX5ForUnity::PhysX5ForUnity.PhysxBoxGeometry
+  m_size: {x: 1.4238408, y: 1.71, z: 4.18}
 --- !u!114 &6078842352023827196
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1644,12 +1638,12 @@ MonoBehaviour:
   differentialType: 0
   useDirectWheelControl: 0
   mass: 185
-  momentOfInertia: {x: 0, y: 0, z: 0}
-  centerOfMass: {x: 0, y: -0.23453616, z: 0}
+  momentOfInertia: {x: 112.9019, y: 127.4053, z: 48.00573}
+  centerOfMass: {x: 0, y: -0.2345362, z: 0}
   boxHalfExtents: {x: 0.7119204, y: 0.5211915, z: 1.24868}
   chassisMaterial: {fileID: 11400000, guid: c95818f6ea7b489e9a79e4869be08ef2, type: 2}
   chassisGeometry: {fileID: 6606984115920635306}
-  chassisShapeOffset: {x: 0, y: -1, z: -0.06574607}
+  chassisShapeOffset: {x: 0, y: 0, z: 0}
   chassisShapeRotation: {x: 0, y: 0, z: 0}
   longitudinalAxis: 4
   lateralAxis: 0
@@ -1658,11 +1652,11 @@ MonoBehaviour:
   maxBrakeTorque: 650
   maxHandbrakeTorque: 850
   maxSteerAngle: 29
-  ackermannEnabled: 1
+  ackermannEnabled: 0
   ackermannStrength: 1
   maxDriveTorque: 1000
   roadQueryType: 1
-  tireFrictionTable: {fileID: 0}
+  tireFrictionTable: {fileID: 11400000, guid: 844adca7cb0d35d4caaad1a5124a0534, type: 2}
   engine: {fileID: 11400000, guid: 665477b33c5e95344a17a847ab922a32, type: 2}
   gearbox: {fileID: 11400000, guid: 5e4b9d27ce06c884999b58f6e8b85d16, type: 2}
   autobox: {fileID: 11400000, guid: e28cee3b024f5ac43b0693bc06d8452f, type: 2}
@@ -1680,11 +1674,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PACK.KartTest.KartTestController
   vehicle: {fileID: 6078842352023827196}
+  stats:
+    engine_cc: 100
+    top_speed: 0.5
+    acceleration: 0.5
+    braking: 0.5
+    steering: 0.5
+    grip: 0.5
+    drift: 0.5
+    boost: 0.5
+    assists: 1
+  initialProfile: {fileID: 0}
   steeringWheelPivot: {fileID: 4497544220449827645}
   steeringWheelAxisLocal: {x: 0, y: 0, z: 1}
   steeringWheelDegrees: 210
-  steerResponse: 5.5
-  steerReturnResponse: 7
   resetPosition: {x: 0, y: 1.0851325, z: 20}
   resetEulerAngles: {x: -0, y: 90, z: 0}
   autoResetBelowY: -3

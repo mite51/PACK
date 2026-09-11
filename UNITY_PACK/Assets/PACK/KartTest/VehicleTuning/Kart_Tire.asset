@@ -12,17 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad87c136d170411097afb31ca62764ae, type: 3}
   m_Name: Kart_Tire
   m_EditorClassIdentifier: PhysX5ForUnity::PhysX5ForUnity.PhysxVehicleTire
-  lateralStiffnessX: 0.5
-  lateralStiffnessY: 2000
+  lateralStiffnessX: 1.25
+  lateralStiffnessY: 6500
   longitudinalStiffness: 50000
   camberStiffness: 0
-  restLoad: 0
+  restLoad: 486.59
   frictionVsSlip:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: -0.026874542
-      value: 1.0071411
+      time: 0
+      value: 1.15
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -30,8 +30,8 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 1.4690486
-      value: 1.5166664
+      time: 0.2
+      value: 1.28
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -39,8 +39,8 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 3.6684952
-      value: 1.311908
+      time: 0.4
+      value: 1.16
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -50,7 +50,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  maxSlipForFriction: 100
+  maxSlipForFriction: 0.4
   minNormalizedLoad: 0
   maxNormalizedLoad: 3
   maxFilteredNormalizedLoad: 3

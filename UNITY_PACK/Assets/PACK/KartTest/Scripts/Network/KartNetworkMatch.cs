@@ -17,7 +17,9 @@ namespace PACK.KartTest.Network
     public sealed class KartNetworkMatch : ISimStepHandler, ISimStateProvider, IDisposable
     {
         public const uint ResetButton = 1u << 1;
-        private const int AutomaticGear = 0xFF;
+        public const uint DriftButton = 1u << 2;
+        public const uint BoostButton = 1u << 3;
+        public const uint SeparatePedalsButton = 1u << 4;
 
         private readonly KartNetworkBootstrap _bootstrap;
         private readonly SimConfig _config;
@@ -28,6 +30,8 @@ namespace PACK.KartTest.Network
         private readonly List<uint> _roster = new List<uint>();
         private readonly PhysxVehicle[] _vehicles;
         private readonly SimEntity[] _entities;
+        private readonly KartNativeAdapter[] _adapters;
+        private readonly KartEffects[] _effects;
 
         private ISimTransport _sessionTransport;
         private SimServerSession _serverSession;
@@ -46,6 +50,13 @@ namespace PACK.KartTest.Network
             _world = bootstrap.World;
             _vehicles = Copy(bootstrap.Vehicles);
             _entities = Copy(bootstrap.VehicleEntities);
+            _adapters = new KartNativeAdapter[_vehicles.Length];
+            _effects = new KartEffects[_vehicles.Length];
+            for (int slot = 0; slot < _vehicles.Length; ++slot)
+            {
+                _adapters[slot] = new KartNativeAdapter(_vehicles[slot], new KartStats());
+                _effects[slot] = _vehicles[slot].GetComponent<KartEffects>() ?? _vehicles[slot].gameObject.AddComponent<KartEffects>();
+            }
 
             // Vehicles remain registered and physically present because Vehicle2's native step
             // list expects every registered chassis to stay in the scene. Normalize the pool to
@@ -308,15 +319,12 @@ namespace PACK.KartTest.Network
                         _bootstrap.StartRotation);
                 }
 
-                SimVehicleCommand command = SimVehicleCommands.Decode(input);
-                command.HasTransmission = true;
-                command.TargetGear = AutomaticGear;
-                command.Clutch = 0.0f;
-                SimVehicleCommands.Apply(_vehicles[vehicleSlot], command);
+                KartInput controls = DecodeInput(input);
+                KartOutput output = _adapters[vehicleSlot].BeforeStep(controls, _config.FixedDeltaTime);
 
                 if (!isReplay)
                 {
-                    _bootstrap.SetVehicleSteerVisual(vehicleSlot, command.Steer);
+                    _bootstrap.SetVehicleSteerVisual(vehicleSlot, output.Steer);
                 }
             }
         }
@@ -324,6 +332,13 @@ namespace PACK.KartTest.Network
         void ISimStepHandler.OnAfterStep(
             DeterministicWorld world, int tick, bool isReplay)
         {
+            for (int i = 0; i < _adapters.Length; i++)
+            {
+                _adapters[i].AfterStep();
+                if (!isReplay && (_activeMask & (1u << i)) != 0)
+                    _effects[i].Sample(_adapters[i].Controller.Output, _adapters[i].ReadBody(),
+                        _adapters[i].Controller.State.Charge, _config.FixedDeltaTime);
+            }
         }
 
         void ISimStateProvider.CaptureEntityState(ref SimStateWriter writer)
@@ -337,11 +352,18 @@ namespace PACK.KartTest.Network
         void ISimStateProvider.CaptureGameState(ref SimStateWriter writer)
         {
             writer.WriteUInt(_activeMask);
+            for (int i = 0; i < _adapters.Length; i++) _adapters[i].Controller.State.Capture(ref writer);
         }
 
         void ISimStateProvider.RestoreGameState(ref SimStateReader reader)
         {
             _activeMask = reader.ReadUInt();
+            for (int i = 0; i < _adapters.Length; i++)
+            {
+                _adapters[i].Controller.State.Restore(ref reader);
+                _adapters[i].ApplyRearGrip(true);
+                _effects[i].Clear();
+            }
             _presentationDirty = true;
         }
 
@@ -386,6 +408,10 @@ namespace PACK.KartTest.Network
 
         private void Teleport(int slot, Vector3 position, Quaternion rotation)
         {
+            _adapters[slot].Controller.Reset();
+            Physx.ResetVehicleState(_vehicles[slot].VehiclePtr);
+            _adapters[slot].ApplyRearGrip(true);
+            _effects[slot].Clear();
             SimEntity entity = _entities[slot];
             if (entity != null)
             {
@@ -398,9 +424,20 @@ namespace PACK.KartTest.Network
         {
             SimVehicleCommand neutral = new SimVehicleCommand();
             neutral.HasTransmission = true;
-            neutral.TargetGear = AutomaticGear;
+            neutral.TargetGear = 2;
             SimVehicleCommands.Apply(_vehicles[slot], neutral);
             _bootstrap.SetVehicleSteerVisual(slot, 0.0f);
+        }
+
+        public static KartInput DecodeInput(SimInput input)
+        {
+            bool separate = (input.Buttons & SeparatePedalsButton) != 0;
+            return new KartInput {
+                Forward = separate ? Mathf.Clamp01(input.AxisW) : Mathf.Max(0, input.AxisW),
+                Backward = separate ? Mathf.Clamp01(input.AxisY) : Mathf.Max(0, -input.AxisW),
+                Steer = input.AxisZ,
+                Handbrake = (input.Buttons & SimVehicleCommands.HandbrakeButton) != 0 ? 1 : 0,
+                Drift = (input.Buttons & DriftButton) != 0, Boost = (input.Buttons & BoostButton) != 0 };
         }
 
         private static long NowMicroseconds()

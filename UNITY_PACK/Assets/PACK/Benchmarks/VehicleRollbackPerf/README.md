@@ -14,39 +14,16 @@ automation, pass criteria, and interpretation.
 
 ## Vehicle source
 
-`VehicleRollbackPerfBootstrap` has an optional `Vehicle Prefab` field.
+`VehicleRollbackPerfBootstrap` requires its `Vehicle Prefab` field to be set to the one canonical kart
+prefab, `Assets/PACK/Prefabs/Kart_PhysX_Vehicle.prefab` (Standard Engine Drive, RWD, filtered cylinder
+wheels). There is no separate procedural benchmark rig any more: the benchmark measures the same
+vehicle physics the game ships. Each racer is an instance of that prefab; on spawn the bootstrap
+rebinds each instance to the world's bound scene, marks it `externalSceneMembership`, and strips the
+`KartTestController` and gameplay `Camera` so only the benchmark drives the vehicles. Only presentation
+is optional (`showVehicleMeshes`); the physics is never changed for the benchmark.
 
-- When set, each racer is an instance of that authored prefab (a `PhysxVehicle` with
-  `PhysxVehicleWheelAttachment` children). The scene ships with
-  `Assets/PACK/Prefabs/Kart_PhysX_Vehicle_MeshBody_CylinderWheels.prefab`, which uses a convex-mesh
-  chassis shape and simulating cylinder wheel shapes. On spawn the bootstrap rebinds each instance to
-  the world's bound scene, marks it `externalSceneMembership`, and strips the `KartTestController`
-  and gameplay `Camera` so only the benchmark drives the vehicles.
-- When empty, the bootstrap falls back to the procedural `PackBenchmarkVehicleBuilder` (box chassis,
-  cooked-prism wheels). Clear the field to A/B the authored prefab against that baseline.
-
-## Comparing prefab and procedural runs
-
-The prefab and the procedural rig are **different vehicles**, so their numbers are not a controlled
-comparison and a prefab run must not be read as a regression against the historical procedural p99
-baseline. The startup log, the on-screen overlay, and every CSV row now carry the scenario
-provenance (`vehicle_source`, `vehicle_prefab`, `drive_type`, `base_throttle`, `ground_group`) so a
-result is always self-describing, and a prefab run logs an explicit warning to that effect.
-
-The two rigs differ in three ways, in rough order of how much they move the measured rollback cost:
-
-- **Drivetrain.** The procedural rig is direct drive; the prefab is engine drive with a clutch and
-  autobox. Engine drive integrates more per-wheel and drivetrain state each step, which is the
-  largest single contributor to the per-step difference and is replayed on every rollback tick.
-- **Collision topology.** The prefab's wheels are simulating cylinder shapes filtered off the road;
-  the procedural wheels are non-colliding cooked prisms. The extra narrowphase and contacts add
-  per-step cost that, again, is paid on every replayed tick.
-- **Base throttle.** `0.68` procedural vs `0.98` prefab. Throttle changes how hard the tires and
-  solver work, so it does modestly affect the dynamic per-step cost — but it is the smallest of the
-  three effects, and it does not change the rollback *structure*: the rollback time cost is
-  dominated by `steps replayed × per-step physics cost`, and the step count is fixed by the forced
-  correction depth, not by throttle. The throttle split alone will not materially move the p99; the
-  drivetrain and collision differences dominate the prefab-vs-procedural gap.
+If the field is left empty the bootstrap throws with a clear message rather than silently building a
+different vehicle.
 
 In short: the throttle split matters far less than the fact that the two runs are different
 vehicles. To A/B a single change, hold the vehicle source fixed and vary only the change under test.

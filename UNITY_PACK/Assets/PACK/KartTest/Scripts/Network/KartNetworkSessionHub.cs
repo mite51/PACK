@@ -221,42 +221,18 @@ namespace PACK.KartTest.Network
 
         private static SimInput ReadLocalInput(uint playerId, int tick)
         {
-            float throttleBrake = 0.0f;
-            float steer = 0.0f;
-            uint buttons = 0u;
-
-            Keyboard keyboard = Keyboard.current;
-            if (keyboard != null)
-            {
-                if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed) throttleBrake += 1.0f;
-                if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed) throttleBrake -= 1.0f;
-                if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed) steer -= 1.0f;
-                if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed) steer += 1.0f;
-                if (keyboard.spaceKey.isPressed) buttons |= SimVehicleCommands.HandbrakeButton;
-                if (keyboard.rKey.wasPressedThisFrame) buttons |= KartNetworkMatch.ResetButton;
-            }
-
-            Gamepad gamepad = Gamepad.current;
-            if (gamepad != null)
-            {
-                float gamepadThrottleBrake =
-                    gamepad.rightTrigger.ReadValue() - gamepad.leftTrigger.ReadValue();
-                if (Mathf.Abs(gamepadThrottleBrake) > Mathf.Abs(throttleBrake))
-                {
-                    throttleBrake = gamepadThrottleBrake;
-                }
-                float gamepadSteer = gamepad.leftStick.x.ReadValue();
-                if (Mathf.Abs(gamepadSteer) > Mathf.Abs(steer))
-                {
-                    steer = gamepadSteer;
-                }
-                if (gamepad.buttonSouth.isPressed) buttons |= SimVehicleCommands.HandbrakeButton;
-                if (gamepad.buttonNorth.wasPressedThisFrame) buttons |= KartNetworkMatch.ResetButton;
-            }
-
+            KartInput controls = KartTestController.ReadDeviceInput();
+            uint buttons = KartNetworkMatch.SeparatePedalsButton;
+            if (controls.Drift) buttons |= KartNetworkMatch.DriftButton;
+            if (controls.Boost) buttons |= KartNetworkMatch.BoostButton;
+            if (controls.Handbrake > 0) buttons |= SimVehicleCommands.HandbrakeButton;
+            if ((Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
+                || (Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame))
+                buttons |= KartNetworkMatch.ResetButton;
             SimInput input = SimInput.Neutral(playerId, tick);
-            input.AxisW = Mathf.Clamp(throttleBrake, -1.0f, 1.0f);
-            input.AxisZ = Mathf.Clamp(steer, -1.0f, 1.0f);
+            input.AxisW = controls.Forward;
+            input.AxisY = controls.Backward;
+            input.AxisZ = controls.Steer;
             input.Buttons = buttons;
             return input;
         }
@@ -305,7 +281,7 @@ namespace PACK.KartTest.Network
                 _match.LocalGear,
                 _match.LocalSpeedKph));
             GUI.Label(new Rect(24.0f, 82.0f, 360.0f, 20.0f),
-                "W/S: throttle/brake   A/D: steer   Space: handbrake");
+                "W/S pedals · A/D steer · Space drift · Shift boost · Ctrl handbrake");
             GUI.Label(new Rect(24.0f, 105.0f, 360.0f, 20.0f),
                 "R: reset kart   Host can accept late joins and reconnects");
         }

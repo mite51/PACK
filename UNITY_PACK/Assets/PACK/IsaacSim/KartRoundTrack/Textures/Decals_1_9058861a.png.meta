@@ -1,0 +1,3601 @@
+fileFormatVersion: 2
+guid: ba70c690e23b1b54ab19456c2b60a20a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2779642608740376333
+    second: Decals_1_9058861a_0
+  - first:
+      213: 156762120650607666
+    second: Decals_1_9058861a_1
+  - first:
+      213: 5435175770177451839
+    second: Decals_1_9058861a_2
+  - first:
+      213: 7501653091017821260
+    second: Decals_1_9058861a_3
+  - first:
+      213: -5551842983259747986
+    second: Decals_1_9058861a_4
+  - first:
+      213: 521683238928398417
+    second: Decals_1_9058861a_5
+  - first:
+      213: -7410932125295591279
+    second: Decals_1_9058861a_6
+  - first:
+      213: 9211239007872119479
+    second: Decals_1_9058861a_7
+  - first:
+      213: 5080691856390472541
+    second: Decals_1_9058861a_8
+  - first:
+      213: 3609052412037379533
+    second: Decals_1_9058861a_9
+  - first:
+      213: 6875629546026392144
+    second: Decals_1_9058861a_10
+  - first:
+      213: -7018317275491466592
+    second: Decals_1_9058861a_11
+  - first:
+      213: -6580818786216562410
+    second: Decals_1_9058861a_12
+  - first:
+      213: 4269786104942147132
+    second: Decals_1_9058861a_13
+  - first:
+      213: 8037242855244500757
+    second: Decals_1_9058861a_14
+  - first:
+      213: 5983060088576434684
+    second: Decals_1_9058861a_15
+  - first:
+      213: -9098317091829200868
+    second: Decals_1_9058861a_16
+  - first:
+      213: -6922894007565224718
+    second: Decals_1_9058861a_17
+  - first:
+      213: 5099486126809500068
+    second: Decals_1_9058861a_18
+  - first:
+      213: 7573393764845524055
+    second: Decals_1_9058861a_19
+  - first:
+      213: 214490482997021569
+    second: Decals_1_9058861a_20
+  - first:
+      213: -3889827985595300604
+    second: Decals_1_9058861a_21
+  - first:
+      213: 7672938664366999306
+    second: Decals_1_9058861a_22
+  - first:
+      213: 507507892119483447
+    second: Decals_1_9058861a_23
+  - first:
+      213: 3009953226533513154
+    second: Decals_1_9058861a_24
+  - first:
+      213: -3686655879527990802
+    second: Decals_1_9058861a_25
+  - first:
+      213: 8302326013170580322
+    second: Decals_1_9058861a_26
+  - first:
+      213: -1550534336493971609
+    second: Decals_1_9058861a_27
+  - first:
+      213: -1727744849759884332
+    second: Decals_1_9058861a_28
+  - first:
+      213: -7463616408208603323
+    second: Decals_1_9058861a_29
+  - first:
+      213: 6224358285486109094
+    second: Decals_1_9058861a_30
+  - first:
+      213: -3679635396641837075
+    second: Decals_1_9058861a_31
+  - first:
+      213: 9000275793093345148
+    second: Decals_1_9058861a_32
+  - first:
+      213: 5192043032351638087
+    second: Decals_1_9058861a_33
+  - first:
+      213: -7791820126917322216
+    second: Decals_1_9058861a_34
+  - first:
+      213: 1217192245141117622
+    second: Decals_1_9058861a_35
+  - first:
+      213: 3641205338890644776
+    second: Decals_1_9058861a_36
+  - first:
+      213: 1432942203184546262
+    second: Decals_1_9058861a_37
+  - first:
+      213: 5029279257331766473
+    second: Decals_1_9058861a_38
+  - first:
+      213: -2531731705868019798
+    second: Decals_1_9058861a_39
+  - first:
+      213: -1631587270694498878
+    second: Decals_1_9058861a_40
+  - first:
+      213: 1507143394767007312
+    second: Decals_1_9058861a_41
+  - first:
+      213: -3758691847782773080
+    second: Decals_1_9058861a_42
+  - first:
+      213: 9209244192388776237
+    second: Decals_1_9058861a_43
+  - first:
+      213: -7614276106389134073
+    second: Decals_1_9058861a_44
+  - first:
+      213: -3336185495922194728
+    second: Decals_1_9058861a_45
+  - first:
+      213: 4067905766649552763
+    second: Decals_1_9058861a_46
+  - first:
+      213: 4354602803439417959
+    second: Decals_1_9058861a_47
+  - first:
+      213: -5703906718475542804
+    second: Decals_1_9058861a_48
+  - first:
+      213: -6468271110205916496
+    second: Decals_1_9058861a_49
+  - first:
+      213: -1625883038742451031
+    second: Decals_1_9058861a_50
+  - first:
+      213: -5601017981367046450
+    second: Decals_1_9058861a_51
+  - first:
+      213: 8967380144935368886
+    second: Decals_1_9058861a_52
+  - first:
+      213: 1352799070866111357
+    second: Decals_1_9058861a_53
+  - first:
+      213: 525709821043136912
+    second: Decals_1_9058861a_54
+  - first:
+      213: -9105898861177848188
+    second: Decals_1_9058861a_55
+  - first:
+      213: -764607571178002310
+    second: Decals_1_9058861a_56
+  - first:
+      213: 434572931651111899
+    second: Decals_1_9058861a_57
+  - first:
+      213: -2994280212315215148
+    second: Decals_1_9058861a_58
+  - first:
+      213: 8204645373805333942
+    second: Decals_1_9058861a_59
+  - first:
+      213: 6525787564314564439
+    second: Decals_1_9058861a_60
+  - first:
+      213: -6372426215080812165
+    second: Decals_1_9058861a_61
+  - first:
+      213: 6713871779588466748
+    second: Decals_1_9058861a_62
+  - first:
+      213: -992471475916852165
+    second: Decals_1_9058861a_63
+  - first:
+      213: -6764056490381698056
+    second: Decals_1_9058861a_64
+  - first:
+      213: -2859592018655778943
+    second: Decals_1_9058861a_65
+  - first:
+      213: -8277320831887812396
+    second: Decals_1_9058861a_66
+  - first:
+      213: 4076131939787340528
+    second: Decals_1_9058861a_67
+  - first:
+      213: -8972125166257690140
+    second: Decals_1_9058861a_68
+  - first:
+      213: -8201508577031867976
+    second: Decals_1_9058861a_69
+  - first:
+      213: -1137764879501374872
+    second: Decals_1_9058861a_70
+  - first:
+      213: -7716156913635772889
+    second: Decals_1_9058861a_71
+  - first:
+      213: 6117319039683435052
+    second: Decals_1_9058861a_72
+  - first:
+      213: -4461199662956043767
+    second: Decals_1_9058861a_73
+  - first:
+      213: 5617061238418378906
+    second: Decals_1_9058861a_74
+  - first:
+      213: 1543642433496691402
+    second: Decals_1_9058861a_75
+  - first:
+      213: -6904008140252762220
+    second: Decals_1_9058861a_76
+  - first:
+      213: 750405976124717821
+    second: Decals_1_9058861a_77
+  - first:
+      213: -5734299747752482342
+    second: Decals_1_9058861a_78
+  - first:
+      213: -1462972904656664829
+    second: Decals_1_9058861a_79
+  - first:
+      213: -1478804894614318237
+    second: Decals_1_9058861a_80
+  - first:
+      213: -4978179008306399452
+    second: Decals_1_9058861a_81
+  - first:
+      213: 1006259341952566330
+    second: Decals_1_9058861a_82
+  - first:
+      213: -7361366300061163599
+    second: Decals_1_9058861a_83
+  - first:
+      213: 7861275281405526133
+    second: Decals_1_9058861a_84
+  - first:
+      213: 2976812413791005219
+    second: Decals_1_9058861a_85
+  - first:
+      213: 3525584813589878339
+    second: Decals_1_9058861a_86
+  - first:
+      213: 2391812304503333987
+    second: Decals_1_9058861a_87
+  - first:
+      213: -2975563747863339024
+    second: Decals_1_9058861a_88
+  - first:
+      213: -2124795479085259192
+    second: Decals_1_9058861a_89
+  - first:
+      213: -7576147891477382441
+    second: Decals_1_9058861a_90
+  - first:
+      213: -615355371908838141
+    second: Decals_1_9058861a_91
+  - first:
+      213: -6592394298712579569
+    second: Decals_1_9058861a_92
+  - first:
+      213: 7012877111232718615
+    second: Decals_1_9058861a_93
+  - first:
+      213: -288032729529099423
+    second: Decals_1_9058861a_94
+  - first:
+      213: 462297862821044987
+    second: Decals_1_9058861a_95
+  - first:
+      213: -1246670194524898349
+    second: Decals_1_9058861a_96
+  - first:
+      213: -956601383876180560
+    second: Decals_1_9058861a_97
+  - first:
+      213: 286105667618713888
+    second: Decals_1_9058861a_98
+  - first:
+      213: 6787122802964692582
+    second: Decals_1_9058861a_99
+  - first:
+      213: -7265690931045276603
+    second: Decals_1_9058861a_100
+  - first:
+      213: 9203012224574859120
+    second: Decals_1_9058861a_101
+  - first:
+      213: 2129907487947969430
+    second: Decals_1_9058861a_102
+  - first:
+      213: 8705472464918317052
+    second: Decals_1_9058861a_103
+  - first:
+      213: 874040940748221819
+    second: Decals_1_9058861a_104
+  - first:
+      213: 7806793884535454751
+    second: Decals_1_9058861a_105
+  - first:
+      213: 7032844069038022756
+    second: Decals_1_9058861a_106
+  - first:
+      213: -5917408558064966695
+    second: Decals_1_9058861a_107
+  - first:
+      213: 570686350903392578
+    second: Decals_1_9058861a_108
+  - first:
+      213: 5201743302504345933
+    second: Decals_1_9058861a_109
+  - first:
+      213: -529096407365740947
+    second: Decals_1_9058861a_110
+  - first:
+      213: -5617827509687183348
+    second: Decals_1_9058861a_111
+  - first:
+      213: 7980424936612526043
+    second: Decals_1_9058861a_112
+  - first:
+      213: -6887435376966180068
+    second: Decals_1_9058861a_113
+  - first:
+      213: 620318325829715153
+    second: Decals_1_9058861a_114
+  - first:
+      213: 851748121579543143
+    second: Decals_1_9058861a_115
+  - first:
+      213: 4398137527942736711
+    second: Decals_1_9058861a_116
+  - first:
+      213: 2453098461232572624
+    second: Decals_1_9058861a_117
+  - first:
+      213: -7868571711232844431
+    second: Decals_1_9058861a_118
+  - first:
+      213: -8931485448631908779
+    second: Decals_1_9058861a_119
+  - first:
+      213: -2817912280063702743
+    second: Decals_1_9058861a_120
+  - first:
+      213: 5576204104774774080
+    second: Decals_1_9058861a_121
+  - first:
+      213: 1851865221373949395
+    second: Decals_1_9058861a_122
+  - first:
+      213: 5150906030929590276
+    second: Decals_1_9058861a_123
+  - first:
+      213: -1261194867517062166
+    second: Decals_1_9058861a_124
+  - first:
+      213: -4877888922687820478
+    second: Decals_1_9058861a_125
+  - first:
+      213: -7222136108612698692
+    second: Decals_1_9058861a_126
+  - first:
+      213: 7280622872188702808
+    second: Decals_1_9058861a_127
+  - first:
+      213: -1289702658450257559
+    second: Decals_1_9058861a_128
+  - first:
+      213: -6871211134988252458
+    second: Decals_1_9058861a_129
+  - first:
+      213: -3981185948010509044
+    second: Decals_1_9058861a_130
+  - first:
+      213: -4816574478807682319
+    second: Decals_1_9058861a_131
+  - first:
+      213: -7631083232954634191
+    second: Decals_1_9058861a_132
+  - first:
+      213: -6196558826400196250
+    second: Decals_1_9058861a_133
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Decals_1_9058861a_0
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 2250
+        width: 141
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0f9288b936439620800000000000000
+      internalID: 2779642608740376333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_1
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 2264
+        width: 257
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23ccd93715eec2200800000000000000
+      internalID: 156762120650607666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 2264
+        width: 116
+        height: 197
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f37bc31f09f9d6b40800000000000000
+      internalID: 5435175770177451839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_3
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 2262
+        width: 114
+        height: 199
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4c0456adb93b1860800000000000000
+      internalID: 7501653091017821260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_4
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 2264
+        width: 256
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e69ce0eb834e3f2b0800000000000000
+      internalID: -5551842983259747986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_5
+      rect:
+        serializedVersion: 2
+        x: 1267
+        y: 2225
+        width: 552
+        height: 248
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1583a9d44246d3700800000000000000
+      internalID: 521683238928398417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_6
+      rect:
+        serializedVersion: 2
+        x: 1717
+        y: 2299
+        width: 129
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 190c9313f74172990800000000000000
+      internalID: -7410932125295591279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_7
+      rect:
+        serializedVersion: 2
+        x: 2033
+        y: 2346
+        width: 394
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b2707d0315e4df70800000000000000
+      internalID: 9211239007872119479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_8
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 2277
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d53cf51235e328640800000000000000
+      internalID: 5080691856390472541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_9
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 2281
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc531431c0ee51230800000000000000
+      internalID: 3609052412037379533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_10
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 1908
+        width: 165
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05a551ab4a42b6f50800000000000000
+      internalID: 6875629546026392144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_11
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 1907
+        width: 156
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a208516f9de99e90800000000000000
+      internalID: -7018317275491466592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_12
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 1947
+        width: 128
+        height: 198
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 611385c3e2c3ca4a0800000000000000
+      internalID: -6580818786216562410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_13
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 1884
+        width: 139
+        height: 236
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c36b9f317d3514b30800000000000000
+      internalID: 4269786104942147132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_14
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 1707
+        width: 451
+        height: 451
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51f05603bc50a8f60800000000000000
+      internalID: 8037242855244500757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_15
+      rect:
+        serializedVersion: 2
+        x: 1958
+        y: 2053
+        width: 474
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf16a617379180350800000000000000
+      internalID: 5983060088576434684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_16
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 1908
+        width: 127
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c18c7a75fc84cb180800000000000000
+      internalID: -9098317091829200868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_17
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 1908
+        width: 122
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f4f4654490fcef90800000000000000
+      internalID: -6922894007565224718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_18
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 1909
+        width: 39
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a943853d9305c640800000000000000
+      internalID: 5099486126809500068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_19
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 1874
+        width: 70
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75496c9e0891a1960800000000000000
+      internalID: 7573393764845524055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_20
+      rect:
+        serializedVersion: 2
+        x: 1952
+        y: 1862
+        width: 75
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18b4db635f50af200800000000000000
+      internalID: 214490482997021569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_21
+      rect:
+        serializedVersion: 2
+        x: 2275
+        y: 1795
+        width: 151
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40508396e0e840ac0800000000000000
+      internalID: -3889827985595300604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_22
+      rect:
+        serializedVersion: 2
+        x: 2393
+        y: 1794
+        width: 123
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0784f0ff01cb7a60800000000000000
+      internalID: 7672938664366999306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_23
+      rect:
+        serializedVersion: 2
+        x: 2031
+        y: 1816
+        width: 83
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7343d7e2db70b0700800000000000000
+      internalID: 507507892119483447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_24
+      rect:
+        serializedVersion: 2
+        x: 2089
+        y: 1748
+        width: 87
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c7221a138085c920800000000000000
+      internalID: 3009953226533513154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_25
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 1440
+        width: 329
+        height: 327
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee9f0a3a20e56dcc0800000000000000
+      internalID: -3686655879527990802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_26
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 1543
+        width: 541
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26b74887589c73370800000000000000
+      internalID: 8302326013170580322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_27
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 1539
+        width: 282
+        height: 222
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7671b3d6c356b7ae0800000000000000
+      internalID: -1550534336493971609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_28
+      rect:
+        serializedVersion: 2
+        x: 2131
+        y: 1669
+        width: 72
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4db2d8f8631d508e0800000000000000
+      internalID: -1727744849759884332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_29
+      rect:
+        serializedVersion: 2
+        x: 1651
+        y: 1503
+        width: 80
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54703f0bb68eb6890800000000000000
+      internalID: -7463616408208603323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_30
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 1426
+        width: 90
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a1b821f1ec516650800000000000000
+      internalID: 6224358285486109094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_31
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 1338
+        width: 164
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: defa5303a1f4fecc0800000000000000
+      internalID: -3679635396641837075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_32
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 1336
+        width: 165
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7f30e7f52767ec70800000000000000
+      internalID: 9000275793093345148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_33
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 1336
+        width: 186
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7428cd911a7dd0840800000000000000
+      internalID: 5192043032351638087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_34
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 1338
+        width: 164
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81a9a5d90e4edd390800000000000000
+      internalID: -7791820126917322216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_35
+      rect:
+        serializedVersion: 2
+        x: 1386
+        y: 1338
+        width: 170
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ba1ff2e5e554e010800000000000000
+      internalID: 1217192245141117622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_36
+      rect:
+        serializedVersion: 2
+        x: 1777
+        y: 1374
+        width: 81
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82d25dab6f8288230800000000000000
+      internalID: 3641205338890644776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_37
+      rect:
+        serializedVersion: 2
+        x: 1861
+        y: 1365
+        width: 27
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d10b7c7755d2e310800000000000000
+      internalID: 1432942203184546262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_38
+      rect:
+        serializedVersion: 2
+        x: 1897
+        y: 1361
+        width: 69
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c4108996d69bc540800000000000000
+      internalID: 5029279257331766473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_39
+      rect:
+        serializedVersion: 2
+        x: 2226
+        y: 1293
+        width: 130
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa7942d5d6b7ddcd0800000000000000
+      internalID: -2531731705868019798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_40
+      rect:
+        serializedVersion: 2
+        x: 2358
+        y: 1293
+        width: 130
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd843695007b59e0800000000000000
+      internalID: -1631587270694498878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_41
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 1196
+        width: 141
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05ee9aeaee27ae410800000000000000
+      internalID: 1507143394767007312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_42
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 1196
+        width: 122
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ae40c8cda176dbc0800000000000000
+      internalID: -3758691847782773080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_43
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 1196
+        width: 940
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d218921eccecdcf70800000000000000
+      internalID: 9209244192388776237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_44
+      rect:
+        serializedVersion: 2
+        x: 1427
+        y: 1157
+        width: 123
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7056ee03938a45690800000000000000
+      internalID: -7614276106389134073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_45
+      rect:
+        serializedVersion: 2
+        x: 1559
+        y: 1157
+        width: 92
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d64fb2a7fc73b1d0800000000000000
+      internalID: -3336185495922194728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_46
+      rect:
+        serializedVersion: 2
+        x: 1660
+        y: 1157
+        width: 103
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7fd8e8fdba147830800000000000000
+      internalID: 4067905766649552763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_47
+      rect:
+        serializedVersion: 2
+        x: 1772
+        y: 1157
+        width: 92
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76a3de49d28ae6c30800000000000000
+      internalID: 4354602803439417959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_48
+      rect:
+        serializedVersion: 2
+        x: 1869
+        y: 1157
+        width: 85
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cee1d456f07a7d0b0800000000000000
+      internalID: -5703906718475542804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_49
+      rect:
+        serializedVersion: 2
+        x: 1959
+        y: 1157
+        width: 79
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ba314512b51c36a0800000000000000
+      internalID: -6468271110205916496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_50
+      rect:
+        serializedVersion: 2
+        x: 2047
+        y: 1157
+        width: 90
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ac6c659df3bf69e0800000000000000
+      internalID: -1625883038742451031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_51
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 1005
+        width: 936
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eceaa0842df2542b0800000000000000
+      internalID: -5601017981367046450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_52
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 1005
+        width: 122
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b873c80bb8827c70800000000000000
+      internalID: 8967380144935368886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_53
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 1005
+        width: 141
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7bf377669b16c210800000000000000
+      internalID: 1352799070866111357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_54
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 953
+        width: 94
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 099d5320c42bb4700800000000000000
+      internalID: 525709821043136912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_55
+      rect:
+        serializedVersion: 2
+        x: 1647
+        y: 953
+        width: 96
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48e3cda1b3951a180800000000000000
+      internalID: -9105898861177848188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_56
+      rect:
+        serializedVersion: 2
+        x: 1765
+        y: 953
+        width: 96
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a786c5f07719365f0800000000000000
+      internalID: -764607571178002310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_57
+      rect:
+        serializedVersion: 2
+        x: 1946
+        y: 937
+        width: 69
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdb801467c9e70600800000000000000
+      internalID: 434572931651111899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_58
+      rect:
+        serializedVersion: 2
+        x: 1995
+        y: 1043
+        width: 60
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4da68f2e20e2276d0800000000000000
+      internalID: -2994280212315215148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_59
+      rect:
+        serializedVersion: 2
+        x: 2123
+        y: 937
+        width: 68
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bd08b55f71ccd170800000000000000
+      internalID: 8204645373805333942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_60
+      rect:
+        serializedVersion: 2
+        x: 2286
+        y: 953
+        width: 207
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75791a2f631409a50800000000000000
+      internalID: 6525787564314564439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_61
+      rect:
+        serializedVersion: 2
+        x: 1995
+        y: 937
+        width: 68
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b71a8b4be189097a0800000000000000
+      internalID: -6372426215080812165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_62
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 769
+        width: 137
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c38e3e9dfc67c2d50800000000000000
+      internalID: 6713871779588466748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_63
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 769
+        width: 154
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b34b44473780a32f0800000000000000
+      internalID: -992471475916852165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_64
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 769
+        width: 137
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fb9f12a57e3122a0800000000000000
+      internalID: -6764056490381698056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_65
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 769
+        width: 138
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 187ea75b530b058d0800000000000000
+      internalID: -2859592018655778943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_66
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 769
+        width: 123
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d8d26bfe8c012d80800000000000000
+      internalID: -8277320831887812396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_67
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 769
+        width: 137
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0faf5a82764519830800000000000000
+      internalID: 4076131939787340528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_68
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 769
+        width: 137
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e92ed892bb9c7380800000000000000
+      internalID: -8972125166257690140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_69
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 769
+        width: 138
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b132b317636e2e80800000000000000
+      internalID: -8201508577031867976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_70
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 769
+        width: 132
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ac767ced8d530f0800000000000000
+      internalID: -1137764879501374872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_71
+      rect:
+        serializedVersion: 2
+        x: 1551
+        y: 758
+        width: 310
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 726b0934b24bae490800000000000000
+      internalID: -7716156913635772889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_72
+      rect:
+        serializedVersion: 2
+        x: 1634
+        y: 757
+        width: 57
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2a9012714515e450800000000000000
+      internalID: 6117319039683435052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_73
+      rect:
+        serializedVersion: 2
+        x: 1701
+        y: 757
+        width: 60
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 902a9610b82a612c0800000000000000
+      internalID: -4461199662956043767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_74
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 757
+        width: 22
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a901b859f6fc3fd40800000000000000
+      internalID: 5617061238418378906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_75
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 757
+        width: 61
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac23acc5d9e1c6510800000000000000
+      internalID: 1543642433496691402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_76
+      rect:
+        serializedVersion: 2
+        x: 1970
+        y: 610
+        width: 121
+        height: 250
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49f24d9ec290030a0800000000000000
+      internalID: -6904008140252762220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_77
+      rect:
+        serializedVersion: 2
+        x: 2106
+        y: 610
+        width: 242
+        height: 246
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfa7e3c624af96a00800000000000000
+      internalID: 750405976124717821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_78
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 565
+        width: 137
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad9e993d2ccab60b0800000000000000
+      internalID: -5734299747752482342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_79
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 664
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3070be5f4e972bbe0800000000000000
+      internalID: -1462972904656664829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_80
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 432
+        width: 243
+        height: 244
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 363976c88ca3a7be0800000000000000
+      internalID: -1478804894614318237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_81
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 585
+        width: 56
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42737954194f9eab0800000000000000
+      internalID: -4978179008306399452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_82
+      rect:
+        serializedVersion: 2
+        x: 1379
+        y: 584
+        width: 63
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3440054a83f6fd00800000000000000
+      internalID: 1006259341952566330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_83
+      rect:
+        serializedVersion: 2
+        x: 1443
+        y: 585
+        width: 57
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bf925f2a5c27d990800000000000000
+      internalID: -7361366300061163599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_84
+      rect:
+        serializedVersion: 2
+        x: 1501
+        y: 584
+        width: 64
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5704cb5b73cd81d60800000000000000
+      internalID: 7861275281405526133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_85
+      rect:
+        serializedVersion: 2
+        x: 1565
+        y: 583
+        width: 60
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32a6cf65e13cf4920800000000000000
+      internalID: 2976812413791005219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_86
+      rect:
+        serializedVersion: 2
+        x: 1626
+        y: 585
+        width: 37
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 346598765b46de030800000000000000
+      internalID: 3525584813589878339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_87
+      rect:
+        serializedVersion: 2
+        x: 1668
+        y: 585
+        width: 28
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 364645b5e9c613120800000000000000
+      internalID: 2391812304503333987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_88
+      rect:
+        serializedVersion: 2
+        x: 1706
+        y: 565
+        width: 167
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ff531a598ca4b6d0800000000000000
+      internalID: -2975563747863339024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_89
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 565
+        width: 111
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84664c8f4c53382e0800000000000000
+      internalID: -2124795479085259192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_90
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 565
+        width: 19
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7da7aa202ad1cd690800000000000000
+      internalID: -7576147891477382441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_91
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 614
+        width: 95
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30dcebeac81d577f0800000000000000
+      internalID: -615355371908838141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_92
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 565
+        width: 120
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f022de5305c1384a0800000000000000
+      internalID: -6592394298712579569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_93
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 565
+        width: 111
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7176e7ca39eb25160800000000000000
+      internalID: 7012877111232718615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_94
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 565
+        width: 115
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16b5bb032c3b00cf0800000000000000
+      internalID: -288032729529099423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_95
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 464
+        width: 804
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf2eed5f4796a6600800000000000000
+      internalID: 462297862821044987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_96
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 419
+        width: 87
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dbb64f2010f2bee0800000000000000
+      internalID: -1246670194524898349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_97
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 444
+        width: 45
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b5c9621c1879b2f0800000000000000
+      internalID: -956601383876180560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_98
+      rect:
+        serializedVersion: 2
+        x: 1460
+        y: 419
+        width: 106
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 021b3aeb69378f300800000000000000
+      internalID: 286105667618713888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_99
+      rect:
+        serializedVersion: 2
+        x: 1567
+        y: 419
+        width: 101
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66ef9a5ca34b03e50800000000000000
+      internalID: 6787122802964692582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_100
+      rect:
+        serializedVersion: 2
+        x: 1670
+        y: 419
+        width: 82
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 544e44fe7941b2b90800000000000000
+      internalID: -7265690931045276603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_101
+      rect:
+        serializedVersion: 2
+        x: 1754
+        y: 419
+        width: 89
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 077ac5dcbdaa7bf70800000000000000
+      internalID: 9203012224574859120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_102
+      rect:
+        serializedVersion: 2
+        x: 1945
+        y: 187
+        width: 256
+        height: 309
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69355975393fe8d10800000000000000
+      internalID: 2129907487947969430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_103
+      rect:
+        serializedVersion: 2
+        x: 2211
+        y: 187
+        width: 256
+        height: 309
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf78661551d00d870800000000000000
+      internalID: 8705472464918317052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_104
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 339
+        width: 66
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7d2270da97312c00800000000000000
+      internalID: 874040940748221819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_105
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 339
+        width: 67
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1c7d620dad475c60800000000000000
+      internalID: 7806793884535454751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_106
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 339
+        width: 66
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46069bf4b6ea99160800000000000000
+      internalID: 7032844069038022756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_107
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 339
+        width: 67
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d36ea9a44421eda0800000000000000
+      internalID: -5917408558064966695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_108
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 339
+        width: 140
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 249b2c7663c7be700800000000000000
+      internalID: 570686350903392578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_109
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 339
+        width: 67
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d41f98e39fd403840800000000000000
+      internalID: 5201743302504345933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_110
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 416
+        width: 68
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d66970bee9548a8f0800000000000000
+      internalID: -529096407365740947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_111
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 339
+        width: 66
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c089dabf4a77902b0800000000000000
+      internalID: -5617827509687183348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_112
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 339
+        width: 67
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd7757f923a20ce60800000000000000
+      internalID: 7980424936612526043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_113
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 339
+        width: 67
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13e87e040aea60a0800000000000000
+      internalID: -6887435376966180068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_114
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 210
+        width: 95
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d4ceb21b30db9800800000000000000
+      internalID: 620318325829715153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_115
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 210
+        width: 95
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76adad0676402db00800000000000000
+      internalID: 851748121579543143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_116
+      rect:
+        serializedVersion: 2
+        x: 1321
+        y: 228
+        width: 97
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b675287c2590d30800000000000000
+      internalID: 4398137527942736711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_117
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 236
+        width: 126
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d823dcad082b0220800000000000000
+      internalID: 2453098461232572624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_118
+      rect:
+        serializedVersion: 2
+        x: 1491
+        y: 234
+        width: 70
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17d5746d7b73dc290800000000000000
+      internalID: -7868571711232844431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_119
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 230
+        width: 103
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55689b53e4dfc0480800000000000000
+      internalID: -8931485448631908779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_120
+      rect:
+        serializedVersion: 2
+        x: 1592
+        y: 222
+        width: 98
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 929879216b3c4e8d0800000000000000
+      internalID: -2817912280063702743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_121
+      rect:
+        serializedVersion: 2
+        x: 1677
+        y: 221
+        width: 92
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04dec2cd618a26d40800000000000000
+      internalID: 5576204104774774080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_122
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 310
+        width: 804
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d5f4e37b9523b910800000000000000
+      internalID: 1851865221373949395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_123
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 47
+        width: 679
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 408b9f49eb1bb7740800000000000000
+      internalID: 5150906030929590276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_124
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 216
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae3891933f55f7ee0800000000000000
+      internalID: -1261194867517062166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_125
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 84
+        width: 443
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24d21657ed14e4cb0800000000000000
+      internalID: -4877888922687820478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_126
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 37
+        width: 146
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbd3e964971d5cb90800000000000000
+      internalID: -7222136108612698692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_127
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 37
+        width: 154
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85054688de7f90560800000000000000
+      internalID: 7280622872188702808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_128
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 37
+        width: 131
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9690239e34e0a1ee0800000000000000
+      internalID: -1289702658450257559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_129
+      rect:
+        serializedVersion: 2
+        x: 1420
+        y: 37
+        width: 125
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6da0152c0ed84a0a0800000000000000
+      internalID: -6871211134988252458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_130
+      rect:
+        serializedVersion: 2
+        x: 1557
+        y: 37
+        width: 129
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0d8e08397cffb8c0800000000000000
+      internalID: -3981185948010509044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_131
+      rect:
+        serializedVersion: 2
+        x: 1702
+        y: 36
+        width: 145
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f2b474e707182db0800000000000000
+      internalID: -4816574478807682319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_132
+      rect:
+        serializedVersion: 2
+        x: 1858
+        y: 37
+        width: 129
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 130bc481b32f81690800000000000000
+      internalID: -7631083232954634191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decals_1_9058861a_133
+      rect:
+        serializedVersion: 2
+        x: 2009
+        y: 37
+        width: 125
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 669da920496610aa0800000000000000
+      internalID: -6196558826400196250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Decals_1_9058861a_0: 2779642608740376333
+      Decals_1_9058861a_1: 156762120650607666
+      Decals_1_9058861a_10: 6875629546026392144
+      Decals_1_9058861a_100: -7265690931045276603
+      Decals_1_9058861a_101: 9203012224574859120
+      Decals_1_9058861a_102: 2129907487947969430
+      Decals_1_9058861a_103: 8705472464918317052
+      Decals_1_9058861a_104: 874040940748221819
+      Decals_1_9058861a_105: 7806793884535454751
+      Decals_1_9058861a_106: 7032844069038022756
+      Decals_1_9058861a_107: -5917408558064966695
+      Decals_1_9058861a_108: 570686350903392578
+      Decals_1_9058861a_109: 5201743302504345933
+      Decals_1_9058861a_11: -7018317275491466592
+      Decals_1_9058861a_110: -529096407365740947
+      Decals_1_9058861a_111: -5617827509687183348
+      Decals_1_9058861a_112: 7980424936612526043
+      Decals_1_9058861a_113: -6887435376966180068
+      Decals_1_9058861a_114: 620318325829715153
+      Decals_1_9058861a_115: 851748121579543143
+      Decals_1_9058861a_116: 4398137527942736711
+      Decals_1_9058861a_117: 2453098461232572624
+      Decals_1_9058861a_118: -7868571711232844431
+      Decals_1_9058861a_119: -8931485448631908779
+      Decals_1_9058861a_12: -6580818786216562410
+      Decals_1_9058861a_120: -2817912280063702743
+      Decals_1_9058861a_121: 5576204104774774080
+      Decals_1_9058861a_122: 1851865221373949395
+      Decals_1_9058861a_123: 5150906030929590276
+      Decals_1_9058861a_124: -1261194867517062166
+      Decals_1_9058861a_125: -4877888922687820478
+      Decals_1_9058861a_126: -7222136108612698692
+      Decals_1_9058861a_127: 7280622872188702808
+      Decals_1_9058861a_128: -1289702658450257559
+      Decals_1_9058861a_129: -6871211134988252458
+      Decals_1_9058861a_13: 4269786104942147132
+      Decals_1_9058861a_130: -3981185948010509044
+      Decals_1_9058861a_131: -4816574478807682319
+      Decals_1_9058861a_132: -7631083232954634191
+      Decals_1_9058861a_133: -6196558826400196250
+      Decals_1_9058861a_14: 8037242855244500757
+      Decals_1_9058861a_15: 5983060088576434684
+      Decals_1_9058861a_16: -9098317091829200868
+      Decals_1_9058861a_17: -6922894007565224718
+      Decals_1_9058861a_18: 5099486126809500068
+      Decals_1_9058861a_19: 7573393764845524055
+      Decals_1_9058861a_2: 5435175770177451839
+      Decals_1_9058861a_20: 214490482997021569
+      Decals_1_9058861a_21: -3889827985595300604
+      Decals_1_9058861a_22: 7672938664366999306
+      Decals_1_9058861a_23: 507507892119483447
+      Decals_1_9058861a_24: 3009953226533513154
+      Decals_1_9058861a_25: -3686655879527990802
+      Decals_1_9058861a_26: 8302326013170580322
+      Decals_1_9058861a_27: -1550534336493971609
+      Decals_1_9058861a_28: -1727744849759884332
+      Decals_1_9058861a_29: -7463616408208603323
+      Decals_1_9058861a_3: 7501653091017821260
+      Decals_1_9058861a_30: 6224358285486109094
+      Decals_1_9058861a_31: -3679635396641837075
+      Decals_1_9058861a_32: 9000275793093345148
+      Decals_1_9058861a_33: 5192043032351638087
+      Decals_1_9058861a_34: -7791820126917322216
+      Decals_1_9058861a_35: 1217192245141117622
+      Decals_1_9058861a_36: 3641205338890644776
+      Decals_1_9058861a_37: 1432942203184546262
+      Decals_1_9058861a_38: 5029279257331766473
+      Decals_1_9058861a_39: -2531731705868019798
+      Decals_1_9058861a_4: -5551842983259747986
+      Decals_1_9058861a_40: -1631587270694498878
+      Decals_1_9058861a_41: 1507143394767007312
+      Decals_1_9058861a_42: -3758691847782773080
+      Decals_1_9058861a_43: 9209244192388776237
+      Decals_1_9058861a_44: -7614276106389134073
+      Decals_1_9058861a_45: -3336185495922194728
+      Decals_1_9058861a_46: 4067905766649552763
+      Decals_1_9058861a_47: 4354602803439417959
+      Decals_1_9058861a_48: -5703906718475542804
+      Decals_1_9058861a_49: -6468271110205916496
+      Decals_1_9058861a_5: 521683238928398417
+      Decals_1_9058861a_50: -1625883038742451031
+      Decals_1_9058861a_51: -5601017981367046450
+      Decals_1_9058861a_52: 8967380144935368886
+      Decals_1_9058861a_53: 1352799070866111357
+      Decals_1_9058861a_54: 525709821043136912
+      Decals_1_9058861a_55: -9105898861177848188
+      Decals_1_9058861a_56: -764607571178002310
+      Decals_1_9058861a_57: 434572931651111899
+      Decals_1_9058861a_58: -2994280212315215148
+      Decals_1_9058861a_59: 8204645373805333942
+      Decals_1_9058861a_6: -7410932125295591279
+      Decals_1_9058861a_60: 6525787564314564439
+      Decals_1_9058861a_61: -6372426215080812165
+      Decals_1_9058861a_62: 6713871779588466748
+      Decals_1_9058861a_63: -992471475916852165
+      Decals_1_9058861a_64: -6764056490381698056
+      Decals_1_9058861a_65: -2859592018655778943
+      Decals_1_9058861a_66: -8277320831887812396
+      Decals_1_9058861a_67: 4076131939787340528
+      Decals_1_9058861a_68: -8972125166257690140
+      Decals_1_9058861a_69: -8201508577031867976
+      Decals_1_9058861a_7: 9211239007872119479
+      Decals_1_9058861a_70: -1137764879501374872
+      Decals_1_9058861a_71: -7716156913635772889
+      Decals_1_9058861a_72: 6117319039683435052
+      Decals_1_9058861a_73: -4461199662956043767
+      Decals_1_9058861a_74: 5617061238418378906
+      Decals_1_9058861a_75: 1543642433496691402
+      Decals_1_9058861a_76: -6904008140252762220
+      Decals_1_9058861a_77: 750405976124717821
+      Decals_1_9058861a_78: -5734299747752482342
+      Decals_1_9058861a_79: -1462972904656664829
+      Decals_1_9058861a_8: 5080691856390472541
+      Decals_1_9058861a_80: -1478804894614318237
+      Decals_1_9058861a_81: -4978179008306399452
+      Decals_1_9058861a_82: 1006259341952566330
+      Decals_1_9058861a_83: -7361366300061163599
+      Decals_1_9058861a_84: 7861275281405526133
+      Decals_1_9058861a_85: 2976812413791005219
+      Decals_1_9058861a_86: 3525584813589878339
+      Decals_1_9058861a_87: 2391812304503333987
+      Decals_1_9058861a_88: -2975563747863339024
+      Decals_1_9058861a_89: -2124795479085259192
+      Decals_1_9058861a_9: 3609052412037379533
+      Decals_1_9058861a_90: -7576147891477382441
+      Decals_1_9058861a_91: -615355371908838141
+      Decals_1_9058861a_92: -6592394298712579569
+      Decals_1_9058861a_93: 7012877111232718615
+      Decals_1_9058861a_94: -288032729529099423
+      Decals_1_9058861a_95: 462297862821044987
+      Decals_1_9058861a_96: -1246670194524898349
+      Decals_1_9058861a_97: -956601383876180560
+      Decals_1_9058861a_98: 286105667618713888
+      Decals_1_9058861a_99: 6787122802964692582
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

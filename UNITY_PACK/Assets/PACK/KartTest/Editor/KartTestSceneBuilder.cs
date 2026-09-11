@@ -868,18 +868,20 @@ namespace PACK.KartTest.Editor
             vehicle.useDirectWheelControl = false;
             vehicle.mass = 185.0f;
             vehicle.boxHalfExtents = chassisHalfExtents;
-            vehicle.centerOfMass = new Vector3(0.0f, -chassisHalfExtents.y * 0.45f, 0.0f);
+            KartNativeAdapter.ConfigureChassis(vehicle);
             // The normalized vehicle artwork faces root-local +Z. Use +X for the
             // lateral axis so the PhysX frame remains right-handed and forward
             // gears propel the car in the same direction as its bodywork.
             vehicle.longitudinalAxis = PxVehicleAxes.ePosZ;
             vehicle.lateralAxis = PxVehicleAxes.ePosX;
             vehicle.verticalAxis = PxVehicleAxes.ePosY;
-            vehicle.maxBrakeTorque = 650.0f;
-            vehicle.maxHandbrakeTorque = 850.0f;
+            vehicle.maxBrakeTorque = new KartTune(new KartStats()).BrakeTorque;
+            vehicle.maxHandbrakeTorque = 1200.0f;
             vehicle.maxSteerAngle = 29.0f;
-            vehicle.ackermannEnabled = true;
-            vehicle.ackermannStrength = 1.0f;
+            // Canonical parity setup steers without Ackermann so standalone matches the canonical
+            // prefab and the Isaac reference (ackermann off, RWD, front steering).
+            vehicle.ackermannEnabled = false;
+            vehicle.ackermannStrength = 0.0f;
             vehicle.engine = engineAsset;
             vehicle.gearbox = gearboxAsset;
             vehicle.autobox = autoboxAsset;
@@ -1466,7 +1468,8 @@ namespace PACK.KartTest.Editor
                 asset.radius = radius;
                 asset.halfWidth = halfWidth;
                 asset.mass = 6.5f;
-                asset.dampingRate = 0.28f;
+                asset.dampingRate = 0.15f;
+                asset.moi = .7332824f;
             });
 
             // Radius and width describe the selected visual model. Keep the
@@ -1485,14 +1488,15 @@ namespace PACK.KartTest.Editor
         {
             return GetOrCreateAsset(TuningFolder + "/Kart_Tire.asset", (PhysxVehicleTire asset) =>
             {
-                asset.lateralStiffnessX = 0.02f;
-                asset.lateralStiffnessY = 19.0f;
-                asset.longitudinalStiffness = 7200.0f;
+                asset.lateralStiffnessX = 1.25f;
+                asset.lateralStiffnessY = 6500.0f;
+                asset.longitudinalStiffness = 12000.0f;
+                asset.restLoad = 49.59112f * 9.81f;
                 asset.maxSlipForFriction = 1.0f;
                 asset.frictionVsSlip = new AnimationCurve(
                     new Keyframe(0.0f, 1.0f),
-                    new Keyframe(0.12f, 1.18f),
-                    new Keyframe(1.0f, 0.82f));
+                    new Keyframe(0.15f, 1.05f),
+                    new Keyframe(1.0f, 1.0f));
             });
         }
 
@@ -1500,10 +1504,10 @@ namespace PACK.KartTest.Editor
         {
             return GetOrCreateAsset(TuningFolder + "/Kart_Suspension.asset", (PhysxVehicleSuspension asset) =>
             {
-                asset.travelDistance = 0.12f;
-                asset.stiffness = 18000.0f;
-                asset.damping = 2100.0f;
-                asset.sprungMass = 0.0f;
+                asset.travelDistance = 0.07f;
+                asset.stiffness = 11000.0f;
+                asset.damping = 1200.0f;
+                asset.sprungMass = 49.59112f;
             });
         }
 
@@ -1511,18 +1515,17 @@ namespace PACK.KartTest.Editor
         {
             return GetOrCreateAsset(TuningFolder + "/Kart_Engine.asset", (PhysxVehicleEngine asset) =>
             {
-                asset.moi = 0.22f;
-                asset.peakTorque = 48.0f;
-                asset.idleOmega = 105.0f;
+                asset.moi = 0.12f;
+                asset.peakTorque = new KartTune(new KartStats()).PeakTorque;
+                asset.idleOmega = 0.0f;
                 asset.maxOmega = 720.0f;
-                asset.dampingRateFullThrottle = 0.12f;
-                asset.dampingRateZeroThrottleClutchEngaged = 1.2f;
-                asset.dampingRateZeroThrottleClutchDisengaged = 0.25f;
+                asset.dampingRateFullThrottle = 0.02f;
+                asset.dampingRateZeroThrottleClutchEngaged = 0.08f;
+                asset.dampingRateZeroThrottleClutchDisengaged = 0.08f;
                 asset.normalizedTorqueCurve = new AnimationCurve(
-                    new Keyframe(0.0f, 0.58f),
-                    new Keyframe(0.38f, 0.92f),
-                    new Keyframe(0.72f, 1.0f),
-                    new Keyframe(1.0f, 0.72f));
+                    new Keyframe(0.0f, 1.0f),
+                    new Keyframe(0.8f, 1.0f),
+                    new Keyframe(1.0f, 0.7f));
             });
         }
 
@@ -1530,10 +1533,10 @@ namespace PACK.KartTest.Editor
         {
             return GetOrCreateAsset(TuningFolder + "/Kart_Gearbox.asset", (PhysxVehicleGearbox asset) =>
             {
-                asset.ratios = new[] { -2.8f, 0.0f, 2.9f, 1.9f, 1.35f, 1.0f };
+                asset.ratios = new[] { -1f, 0.0f, 1f };
                 asset.neutralGear = 1;
-                asset.finalRatio = 4.6f;
-                asset.switchTime = 0.16f;
+                asset.finalRatio = new KartTune(new KartStats()).GearRatio;
+                asset.switchTime = 0f;
             });
         }
 
@@ -1553,7 +1556,7 @@ namespace PACK.KartTest.Editor
             {
                 asset.accuracyMode = PhysxVehicleClutch.ClutchAccuracyMode.BestPossible;
                 asset.estimateIterations = 5;
-                asset.strength = 14.0f;
+                asset.strength = 20.0f;
             });
         }
 
@@ -1586,7 +1589,7 @@ namespace PACK.KartTest.Editor
             GameObject bootstrapObject = new GameObject("Kart_Network_Bootstrap");
             KartNetworkBootstrap bootstrap =
                 bootstrapObject.AddComponent<KartNetworkBootstrap>();
-            bootstrap.tickRate = 60;
+            bootstrap.tickRate = KartStats.TickRate;
             bootstrap.sessionSeed = 1u;
             bootstrap.maxPlayers = 8;
             bootstrap.vehicleTemplate = kart.Vehicle;

@@ -35,9 +35,14 @@ namespace PACK.KartTest
         private Quaternion _currentTargetRotation;
         private bool _hasTargetPose;
         private Vector3 _surfaceNormal = Vector3.up;
+        private bool _topView;
+        private Camera _camera;
+        private float _baseFov;
 
         private void Start()
         {
+            _camera = GetComponent<Camera>();
+            if (_camera != null) _baseFov = _camera.fieldOfView;
             SnapToTarget();
         }
 
@@ -61,7 +66,10 @@ namespace PACK.KartTest
             _previousTargetRotation = _currentTargetRotation;
             _currentTargetPosition = target.position;
             _currentTargetRotation = target.rotation;
+        }
 
+        private void LateUpdate()
+        {
             if (target == null)
             {
                 return;
@@ -74,8 +82,14 @@ namespace PACK.KartTest
 
             GetRenderTargetPose(out Vector3 targetPosition, out Quaternion targetRotation);
             Quaternion frame = ComputeChaseFrame(targetPosition, targetRotation);
+            if (UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.cKey.wasPressedThisFrame)
+                _topView = !_topView;
+            var effects = target.GetComponent<KartEffects>();
+            float boost = effects != null ? effects.BoostIntensity : 0;
+            if (_camera != null) _camera.fieldOfView = _baseFov + 12 * boost;
 
-            Vector3 desiredPosition = targetPosition + frame * localOffset;
+            Vector3 offset = _topView ? new Vector3(0, 24, -.01f) : localOffset + new Vector3(0, .3f, -1.2f) * boost;
+            Vector3 desiredPosition = targetPosition + frame * offset;
             transform.position = ResolveFollowPosition(desiredPosition);
 
             Vector3 lookPoint = targetPosition + frame * localLookAtOffset;
@@ -147,6 +161,12 @@ namespace PACK.KartTest
             _surfaceNormal = ProbeSurfaceNormal(targetPosition);
 
             Vector3 flatForward = Vector3.ProjectOnPlane(targetRotation * Vector3.forward, _surfaceNormal);
+            var effects = target != null ? target.GetComponent<KartEffects>() : null;
+            if (effects != null && effects.Body.ForwardSpeed > 3)
+            {
+                Vector3 travel = Vector3.ProjectOnPlane(effects.Body.Velocity, _surfaceNormal).normalized;
+                flatForward = Vector3.Slerp(flatForward, travel, Mathf.Clamp01(Mathf.Abs(effects.Body.Slip) / 60) * .6f);
+            }
             if (flatForward.sqrMagnitude < 1e-6f)
             {
                 // Kart nose points along the surface normal (e.g. stood on end);

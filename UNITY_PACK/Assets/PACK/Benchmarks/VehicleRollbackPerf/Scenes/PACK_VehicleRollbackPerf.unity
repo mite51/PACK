@@ -161,7 +161,7 @@ MonoBehaviour:
   solverVelocityIterations: 2
   snapshotHistoryTicks: 64
   layout: 0
-  vehiclePrefab: {fileID: 0}
+  vehiclePrefab: {fileID: 6328676239617441623, guid: d23a3c600e5dbd6469569bbd817c0b89, type: 3}
   showVehicleMeshes: 1
   followVehiclePack: 1
   spawnHeight: 2

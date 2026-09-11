@@ -15,5 +15,5 @@ MonoBehaviour:
   radius: 0.47500038
   halfWidth: 0.25000137
   mass: 6.5
-  moi: 0
+  moi: 0.7332824
   dampingRate: 0.28

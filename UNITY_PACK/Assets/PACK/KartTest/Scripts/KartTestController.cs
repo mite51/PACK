@@ -1,265 +1,214 @@
 using System;
+using System.IO;
 using PhysX5ForUnity;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UNDPWR.Gameplay;
 
 namespace PACK.KartTest
 {
-    /// <summary>
-    /// New-Input-System controller for the PhysX kart test. It also animates the
-    /// visible steering wheel and provides a native-actor reset for fast tuning.
-    /// </summary>
-    [DefaultExecutionOrder(42)]
+    /// <summary>Local input and tuning UI. KartPhysxSimulationDriver owns physics timing.</summary>
+    [DefaultExecutionOrder(-30)]
     public sealed class KartTestController : MonoBehaviour
     {
-        [Header("PhysX vehicle")]
         public PhysxVehicle vehicle;
-
-        [Header("Steering wheel visual")]
+        public KartStats stats = new KartStats();
+        [Tooltip("Optional versioned JSON profile, compatible with ovphysx_tuner.")]
+        public TextAsset initialProfile;
         public Transform steeringWheelPivot;
         public Vector3 steeringWheelAxisLocal = Vector3.forward;
-        [Min(0.0f)] public float steeringWheelDegrees = 210.0f;
-
-        [Header("Input response")]
-        [Min(0.0f)] public float steerResponse = 5.5f;
-        [Min(0.0f)] public float steerReturnResponse = 7.0f;
-
-        [Header("Reset pose")]
+        public float steeringWheelDegrees = 210;
+        [Tooltip("Runtime reset point. Captured from the vehicle's scene pose on entering Play Mode.")]
         public Vector3 resetPosition;
-        public Vector3 resetEulerAngles = new Vector3(0.0f, 90.0f, 0.0f);
-        public float autoResetBelowY = -3.0f;
-
-        [Header("Live input (read only)")]
-        [Range(0.0f, 1.0f)] public float throttle;
-        [Range(0.0f, 1.0f)] public float brake;
-        [Range(0.0f, 1.0f)] public float handbrake;
-        [Range(-1.0f, 1.0f)] public float steer;
-
-        // PhysX Vehicle2 defines eAUTOMATIC_GEAR as the unsigned sentinel 0xFF.
-        private const int AutomaticGear = 0xFF;
-
-        private Quaternion _steeringWheelRestRotation;
-        private float _steerTarget;
-        private Vector3 _previousPosition;
-        private float _displaySpeedKph;
-        private string _displayGear = "-";
-        private bool _initialPoseApplied;
-        private GUIStyle _titleStyle;
-        private GUIStyle _labelStyle;
+        public Vector3 resetEulerAngles = new Vector3(0, 90, 0);
+        public float autoResetBelowY = -3;
+        public float throttle, brake, handbrake, steer;
+        public KartNativeAdapter Adapter { get; private set; }
+        public KartInput Input { get; private set; }
+        public bool UseScriptedInput { get; set; }
+        public KartInput ScriptedInput { get; set; }
+        public bool IsSettling => _settleSteps > 0;
+        public double SimulationTime { get; private set; }
+        public event Action<KartTestController, KartBodyState> AfterStep;
+        private KartStats _staged;
+        private bool _resetRequested = true, _showTuning = true, _sliderPending;
+        private int _settleSteps;
+        private Quaternion _wheelRest;
+        private Vector3[] _wheelPositions;
+        private Quaternion[] _wheelRotations;
+        private string _message = "Default 100 cc profile";
+        private KartEffects _effects;
+        private string ProfilePath => Path.Combine(Application.persistentDataPath, "kart-profile.json");
 
         private void Awake()
         {
-            if (vehicle == null)
-            {
-                vehicle = GetComponent<PhysxVehicle>();
-            }
+            if (vehicle == null) vehicle = GetComponent<PhysxVehicle>();
+            // Capture the authored world pose before the native vehicle starts simulating.
+            resetPosition = vehicle.transform.position;
+            resetEulerAngles = vehicle.transform.eulerAngles;
+            KartNativeAdapter.ConfigureChassis(vehicle);
+            if (initialProfile != null) stats = KartStats.FromJson(initialProfile.text);
+            _staged = stats.Copy();
+            if (enabled) _effects = GetComponent<KartEffects>() ?? gameObject.AddComponent<KartEffects>();
+            if (steeringWheelPivot != null) _wheelRest = steeringWheelPivot.localRotation;
+            vehicle.CollectWheels();
+            _wheelPositions = new Vector3[vehicle.Wheels.Count];
+            _wheelRotations = new Quaternion[vehicle.Wheels.Count];
+            for (int i = 0; i < vehicle.Wheels.Count; i++)
+            { _wheelPositions[i] = vehicle.Wheels[i].transform.localPosition; _wheelRotations[i] = vehicle.Wheels[i].transform.localRotation; }
+        }
 
-            if (steeringWheelPivot != null)
+        public static KartInput ReadDeviceInput()
+        {
+            var input = new KartInput();
+            var k = Keyboard.current;
+            if (k != null)
             {
-                _steeringWheelRestRotation = steeringWheelPivot.localRotation;
+                input.Forward = k.wKey.isPressed || k.upArrowKey.isPressed ? 1 : 0;
+                input.Backward = k.sKey.isPressed || k.downArrowKey.isPressed ? 1 : 0;
+                input.Steer = (k.dKey.isPressed || k.rightArrowKey.isPressed ? 1 : 0) - (k.aKey.isPressed || k.leftArrowKey.isPressed ? 1 : 0);
+                input.Drift = k.spaceKey.isPressed;
+                input.Boost = k.leftShiftKey.isPressed || k.rightShiftKey.isPressed;
+                input.Handbrake = k.leftCtrlKey.isPressed || k.rightCtrlKey.isPressed ? 1 : 0;
             }
-
-            _previousPosition = transform.position;
+            var pad = Gamepad.current;
+            if (pad != null)
+            {
+                input.Forward = Mathf.Max(input.Forward, pad.rightTrigger.ReadValue());
+                input.Backward = Mathf.Max(input.Backward, pad.leftTrigger.ReadValue());
+                if (Mathf.Abs(pad.leftStick.x.ReadValue()) > Mathf.Abs(input.Steer)) input.Steer = pad.leftStick.x.ReadValue();
+                input.Drift |= pad.buttonSouth.isPressed; input.Boost |= pad.rightShoulder.isPressed;
+                input.Handbrake = Mathf.Max(input.Handbrake, pad.buttonWest.isPressed ? 1 : 0);
+            }
+            return input;
         }
 
         private void Update()
         {
-            ReadInput();
-            UpdateSteeringWheel();
-            UpdateDisplayedSpeed();
-
-            bool keyboardReset = Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame;
-            bool gamepadReset = Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame;
-            if (keyboardReset || gamepadReset)
+            Input = UseScriptedInput ? ScriptedInput : ReadDeviceInput();
+            throttle = Input.Forward; brake = Input.Backward; handbrake = Input.Handbrake; steer = Input.Steer;
+            if (Keyboard.current != null)
             {
-                ResetKart();
+                if (Keyboard.current.rKey.wasPressedThisFrame) ResetKart();
+                if (Keyboard.current.tabKey.wasPressedThisFrame) _showTuning = !_showTuning;
+                if (Keyboard.current.enterKey.wasPressedThisFrame) ApplyStats(_staged);
             }
+            if (Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame) ResetKart();
+            if (steeringWheelPivot != null)
+                steeringWheelPivot.localRotation = _wheelRest * Quaternion.AngleAxis(
+                    -(Adapter?.Controller.Output.Steer ?? 0) * steeringWheelDegrees, steeringWheelAxisLocal.normalized);
         }
 
-        private void FixedUpdate()
+        public void ApplyStats(KartStats value)
+        { value.Validate(); stats = value.Copy(); _staged = stats.Copy(); ResetKart(); }
+        public void ResetKart() => _resetRequested = true;
+
+        /// <summary>Remember the current position and orientation for resets during this play session.</summary>
+        public void SetResetPositionToCurrent()
         {
-            if (vehicle == null || !vehicle.IsFinalized)
-            {
-                _displayGear = "-";
-                return;
-            }
-
-            _displayGear = FormatGear(vehicle.GetDriveState().currentGear);
-
-            if (!_initialPoseApplied)
-            {
-                _initialPoseApplied = true;
-                ResetKart();
-                return;
-            }
-
-            vehicle.SetCommands(brake, handbrake, throttle, steer);
-            if (vehicle.driveType == PhysxVehicle.VehicleDriveType.Engine)
-            {
-                vehicle.SetTransmissionCommand(AutomaticGear, 0.0f);
-            }
-
-            if (transform.position.y < autoResetBelowY)
-            {
-                ResetKart();
-            }
+            if (Adapter == null || !vehicle.IsFinalized) return;
+            var pose = SimBody.GetPose(Adapter.Actor);
+            resetPosition = pose.Position;
+            resetEulerAngles = pose.Rotation.eulerAngles;
+            _message = "Reset point set to current position and rotation";
         }
 
-        private void ReadInput()
+        public void BeforePhysicsStep(float dt)
         {
-            float keyboardThrottle = 0.0f;
-            float keyboardBrake = 0.0f;
-            float keyboardSteer = 0.0f;
-            float keyboardHandbrake = 0.0f;
-
-            Keyboard keyboard = Keyboard.current;
-            if (keyboard != null)
+            if (!enabled || vehicle == null || !vehicle.IsFinalized || vehicle.externalSceneMembership) return;
+            if (_resetRequested || Adapter == null || Adapter.ReadBody().Position.y < autoResetBelowY)
             {
-                keyboardThrottle = keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1.0f : 0.0f;
-                keyboardBrake = keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1.0f : 0.0f;
-                keyboardSteer = (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1.0f : 0.0f)
-                    - (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1.0f : 0.0f);
-                keyboardHandbrake = keyboard.spaceKey.isPressed ? 1.0f : 0.0f;
+                _resetRequested = false;
+                // Rebuild with authored wheel poses for a fresh drivetrain, as in the Python tuner.
+                for (int i = 0; i < vehicle.Wheels.Count; i++)
+                { vehicle.Wheels[i].transform.localPosition = _wheelPositions[i]; vehicle.Wheels[i].transform.localRotation = _wheelRotations[i]; }
+                Quaternion resetRotation = Quaternion.Euler(resetEulerAngles);
+                vehicle.transform.SetPositionAndRotation(resetPosition, resetRotation);
+                vehicle.Recreate();
+                Adapter = new KartNativeAdapter(vehicle, stats);
+                // Recreate starts the native actor at the origin; move the actor as well as its visual.
+                SimBody.Teleport(Adapter.Actor, resetPosition, resetRotation, Vector3.zero, Vector3.zero);
+                if (_effects != null) _effects.Clear();
+                _settleSteps = KartStats.TickRate; SimulationTime = 0;
             }
-
-            float gamepadThrottle = 0.0f;
-            float gamepadBrake = 0.0f;
-            float gamepadSteer = 0.0f;
-            float gamepadHandbrake = 0.0f;
-            Gamepad gamepad = Gamepad.current;
-            if (gamepad != null)
-            {
-                gamepadThrottle = gamepad.rightTrigger.ReadValue();
-                gamepadBrake = gamepad.leftTrigger.ReadValue();
-                gamepadSteer = gamepad.leftStick.x.ReadValue();
-                gamepadHandbrake = gamepad.buttonSouth.isPressed ? 1.0f : 0.0f;
-            }
-
-            throttle = Mathf.Max(keyboardThrottle, gamepadThrottle);
-            brake = Mathf.Max(keyboardBrake, gamepadBrake);
-            handbrake = Mathf.Max(keyboardHandbrake, gamepadHandbrake);
-            _steerTarget = Mathf.Abs(gamepadSteer) > Mathf.Abs(keyboardSteer) ? gamepadSteer : keyboardSteer;
-
-            float response = Mathf.Abs(_steerTarget) > 0.001f ? steerResponse : steerReturnResponse;
-            steer = Mathf.MoveTowards(steer, _steerTarget, response * Time.unscaledDeltaTime);
+            if (_settleSteps > 0)
+            { vehicle.SetCommands(0, 0, 0, 0); _settleSteps--; return; }
+            Input = UseScriptedInput ? ScriptedInput : ReadDeviceInput();
+            Adapter.BeforeStep(Input, dt);
+            SimulationTime += dt;
         }
 
-        private void UpdateSteeringWheel()
+        public void AfterPhysicsStep()
         {
-            if (steeringWheelPivot == null)
-            {
-                return;
-            }
-
-            Vector3 axis = steeringWheelAxisLocal.sqrMagnitude > 1e-6f
-                ? steeringWheelAxisLocal.normalized
-                : Vector3.forward;
-            steeringWheelPivot.localRotation = _steeringWheelRestRotation
-                * Quaternion.AngleAxis(-steer * steeringWheelDegrees, axis);
-        }
-
-        private void UpdateDisplayedSpeed()
-        {
-            float dt = Time.unscaledDeltaTime;
-            if (dt <= 1e-5f)
-            {
-                return;
-            }
-
-            float instantaneousKph = Vector3.Distance(transform.position, _previousPosition) / dt * 3.6f;
-            _displaySpeedKph = Mathf.Lerp(_displaySpeedKph, instantaneousKph, 1.0f - Mathf.Exp(-5.0f * dt));
-            _previousPosition = transform.position;
-        }
-
-        private string FormatGear(int gearIndex)
-        {
-            if (vehicle == null || vehicle.driveType != PhysxVehicle.VehicleDriveType.Engine)
-            {
-                return gearIndex.ToString();
-            }
-
-            int neutralGear = vehicle.gearbox != null ? vehicle.gearbox.neutralGear : 1;
-            if (gearIndex == neutralGear)
-            {
-                return "N";
-            }
-
-            if (gearIndex < neutralGear)
-            {
-                int reverseGear = neutralGear - gearIndex;
-                return reverseGear == 1 ? "R" : $"R{reverseGear}";
-            }
-
-            return (gearIndex - neutralGear).ToString();
-        }
-
-        public void ResetKart()
-        {
-            Quaternion rotation = Quaternion.Euler(resetEulerAngles);
-            transform.SetPositionAndRotation(resetPosition, rotation);
-
-            if (vehicle != null && vehicle.IsFinalized && vehicle.VehiclePtr != IntPtr.Zero)
-            {
-                IntPtr actor = Physx.GetVehicleActor(vehicle.VehiclePtr);
-                if (actor != IntPtr.Zero)
-                {
-                    PxTransformData pose = new PxTransformData(resetPosition, rotation);
-                    Physx.SetRigidActorPose(actor, ref pose, true);
-                    Vector3 zero = Vector3.zero;
-                    Physx.SetLinearVelocity(actor, ref zero);
-                    Physx.SetAngularVelocity(actor, ref zero);
-                    vehicle.SetCommands(0.0f, 0.0f, 0.0f, 0.0f);
-                }
-            }
-
-            throttle = 0.0f;
-            brake = 0.0f;
-            handbrake = 0.0f;
-            steer = 0.0f;
-            _steerTarget = 0.0f;
-            _displaySpeedKph = 0.0f;
-            _previousPosition = resetPosition;
+            Adapter?.AfterStep();
+            if (Adapter == null || IsSettling || SimulationTime <= 0) return;
+            var body = Adapter.ReadBody();
+            if (_effects != null) _effects.Sample(Adapter.Controller.Output, body, Adapter.Controller.State.Charge, Time.fixedDeltaTime);
+            AfterStep?.Invoke(this, body);
         }
 
         private void OnGUI()
         {
-            EnsureGuiStyles();
-            const float width = 390.0f;
-            GUI.Box(new Rect(14.0f, 14.0f, width, 187.0f), GUIContent.none);
-            GUI.Label(new Rect(28.0f, 24.0f, width - 28.0f, 28.0f), "PHYSX KART TUNING TRACK", _titleStyle);
-            string vehicleState = vehicle == null ? "MISSING" : vehicle.IsFinalized ? "READY" : "WAITING";
-            GUI.Label(new Rect(28.0f, 55.0f, width - 28.0f, 22.0f),
-                $"PhysX {vehicleState,-7}   Gear {_displayGear,-2}   Speed {_displaySpeedKph,5:0.0} km/h   Steer {steer,5:0.00}", _labelStyle);
-            GUI.Label(new Rect(28.0f, 78.0f, width - 28.0f, 22.0f),
-                $"Throttle  {throttle,4:0.00}     Brake  {brake,4:0.00}     Handbrake  {handbrake,4:0.00}", _labelStyle);
-            GUI.Label(new Rect(28.0f, 103.0f, width - 28.0f, 22.0f),
-                "W/S or triggers: throttle/brake   A/D or stick: steer", _labelStyle);
-            GUI.Label(new Rect(28.0f, 127.0f, width - 28.0f, 22.0f),
-                "Space / gamepad A: handbrake", _labelStyle);
-            GUI.Label(new Rect(28.0f, 151.0f, width - 28.0f, 22.0f),
-                "R / gamepad Y: reset to start", _labelStyle);
-            GUI.Label(new Rect(28.0f, 175.0f, width - 28.0f, 22.0f),
-                "Click the Game view before using keyboard controls", _labelStyle);
-        }
-
-        private void EnsureGuiStyles()
-        {
-            if (_titleStyle != null)
+            if (!_showTuning)
             {
+                if (GUI.Button(new Rect(14, 14, 170, 30), "KART TUNER · Show")) _showTuning = true;
                 return;
             }
-
-            _titleStyle = new GUIStyle(GUI.skin.label)
+            if (Adapter == null) return;
+            var c = Adapter.Controller; var o = c.Output; var body = Adapter.ReadBody();
+            GUILayout.BeginArea(new Rect(14, 14, 370, 650), GUI.skin.box);
+            GUILayout.BeginHorizontal();
+            GUILayout.Label($"KART TUNER   {stats.engine_cc} cc   {body.Speed:0.0} km/h");
+            bool hideRequested = GUILayout.Button("Hide", GUILayout.Width(55));
+            GUILayout.EndHorizontal();
+            string boost = o.BoostSource == 1 ? "BOOSTING" : o.BoostSource == 2 ? "MINI-TURBO" : Input.Boost && c.State.Fuel == 0 ? "EMPTY · release to refill" : o.Refilling ? "REFILLING" : "READY";
+            GUILayout.Label($"{(c.State.Direction > 0 ? "Forward" : "Reverse")}   Fuel {c.FuelFraction:P0}   {boost}");
+            Rect fuel = GUILayoutUtility.GetRect(340, 12); GUI.Box(fuel, GUIContent.none);
+            Color old = GUI.color; GUI.color = Color.cyan;
+            GUI.DrawTexture(new Rect(fuel.x, fuel.y, fuel.width * c.FuelFraction, fuel.height), Texture2D.whiteTexture); GUI.color = old;
+            GUILayout.Label($"Drift {c.State.Charge:0.00}s   Slip {body.Slip:0.0}°   Rear grip {c.State.RearGrip:P0}");
+            GUILayout.Label("W/S pedals · A/D steer · Space drift · Shift boost");
+            GUILayout.Label("Ctrl handbrake · R reset · Tab tuning · C camera");
+            if (_showTuning)
             {
-                fontSize = 16,
-                fontStyle = FontStyle.Bold,
-                normal = { textColor = new Color(0.95f, 0.78f, 0.2f) }
-            };
-            _labelStyle = new GUIStyle(GUI.skin.label)
-            {
-                fontSize = 12,
-                normal = { textColor = Color.white }
-            };
+                GUILayout.Space(8);
+                // Only stat edits may schedule an apply/reset; other GUI controls must not do so.
+                bool previousChanged = GUI.changed;
+                GUI.changed = false;
+                int[] classes = { 50, 100, 150, 200 };
+                _staged.engine_cc = classes[GUILayout.SelectionGrid(Array.IndexOf(classes, _staged.engine_cc), new[] { "50 cc", "100 cc", "150 cc", "200 cc" }, 4)];
+                Slider("Top speed", ref _staged.top_speed); Slider("Acceleration", ref _staged.acceleration);
+                Slider("Braking", ref _staged.braking); Slider("Steering", ref _staged.steering);
+                Slider("Grip", ref _staged.grip); Slider("Drift", ref _staged.drift);
+                Slider("Boost", ref _staged.boost); Slider("Assists", ref _staged.assists);
+                if (GUI.changed) _sliderPending = true;
+                GUI.changed |= previousChanged;
+                if (_sliderPending && Event.current.rawType == EventType.MouseUp)
+                { _sliderPending = false; ApplyStats(_staged); }
+                GUILayout.BeginHorizontal();
+                if (GUILayout.Button("Apply / reset")) ApplyStats(_staged);
+                if (GUILayout.Button("Default")) ApplyStats(new KartStats());
+                if (GUILayout.Button("Random")) _staged = KartStats.Randomized(Environment.TickCount, _staged.engine_cc);
+                GUILayout.EndHorizontal();
+                GUILayout.BeginHorizontal();
+                if (GUILayout.Button("Save profile")) TryProfile(() => { File.WriteAllText(ProfilePath, stats.ToJson()); _message = "Saved " + ProfilePath; });
+                if (GUILayout.Button("Load profile")) TryProfile(() => { ApplyStats(KartStats.FromJson(File.ReadAllText(ProfilePath))); _message = "Profile loaded"; });
+                GUILayout.EndHorizontal();
+                GUILayout.BeginHorizontal();
+                if (GUILayout.Button("Reset kart")) ResetKart();
+                if (GUILayout.Button("Set reset here")) SetResetPositionToCurrent();
+                GUILayout.EndHorizontal();
+                GUILayout.Label(IsSettling ? "Settling suspension…" : _message);
+            }
+            GUILayout.EndArea();
+            if (hideRequested) _showTuning = false;
         }
+        private static void Slider(string label, ref float value)
+        {
+            GUILayout.BeginHorizontal(); GUILayout.Label($"{label}  {value:0.00}", GUILayout.Width(135));
+            value = GUILayout.HorizontalSlider(value, 0, 1); GUILayout.EndHorizontal();
+        }
+        private void TryProfile(Action action)
+        { try { action(); } catch (Exception e) { _message = e.Message; Debug.LogWarning(e.Message); } }
     }
 }

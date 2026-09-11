@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pack-ovphysx-tuner"
+version = "0.1.0"
+description = "Repeatable PhysX kart handling experiments and interactive stat tuning"
+requires-python = ">=3.12"
+dependencies = ["ovphysx==0.5.11", "numpy==2.5.3", "pygame-ce==2.5.8"]
+
+[project.optional-dependencies]
+test = ["pytest==9.1.1"]
+
+[project.scripts]
+kart-tuner = "kart_tuner.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["kart_tuner*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: runs the installed native OvPhysX runtime"]

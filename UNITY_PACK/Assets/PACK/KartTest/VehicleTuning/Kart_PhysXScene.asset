@@ -17,3 +17,10 @@ MonoBehaviour:
   m_solverType: 1
   m_useGpu: 0
   m_enableContactEvents: 0
+  m_vehicleActorUpdateMode: 0
+  m_vehicleMinActiveLongSlipDenominator: 0.1
+  m_vehicleMinPassiveLongSlipDenominator: 4
+  m_vehicleMinLatSlipDenominator: 1
+  m_vehicleLowSubstepCount: 3
+  m_vehicleHighSubstepCount: 3
+  m_vehicleSubstepThresholdSpeed: 5

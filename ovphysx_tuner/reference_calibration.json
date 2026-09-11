@@ -1,0 +1,110 @@
+{
+  "model_version": 1,
+  "method": "One stat changed at a time; measured endpoints are not an independent multidimensional fit.",
+  "mapping": {
+    "top_speed": {
+      "normalized": [
+        0,
+        1
+      ],
+      "measured": [
+        55.58752956113679,
+        83.6679413225244
+      ],
+      "unit": "km/h",
+      "expected_direction_verified": true,
+      "scope": "100 cc with all other stats at default"
+    },
+    "acceleration": {
+      "normalized": [
+        0,
+        1
+      ],
+      "measured": [
+        3.7583333333333333,
+        1.3916666666666666
+      ],
+      "unit": "0-40 seconds",
+      "expected_direction_verified": true,
+      "scope": "100 cc with all other stats at default"
+    },
+    "braking": {
+      "normalized": [
+        0,
+        1
+      ],
+      "measured": [
+        23.567172246403636,
+        12.969962885253894
+      ],
+      "unit": "60-0 metres",
+      "expected_direction_verified": true,
+      "scope": "100 cc with all other stats at default"
+    },
+    "steering": {
+      "normalized": [
+        0,
+        1
+      ],
+      "measured": [
+        0.27897129642466706,
+        0.357293884207805
+      ],
+      "unit": "mean yaw in first 0.25s (rad/s)",
+      "expected_direction_verified": true,
+      "scope": "100 cc with all other stats at default"
+    },
+    "grip": {
+      "normalized": [
+        0,
+        1
+      ],
+      "measured": [
+        0.22371567922333876,
+        0.5675448651115099
+      ],
+      "unit": "steady yaw at 60 km/h (rad/s)",
+      "expected_direction_verified": true,
+      "scope": "100 cc with all other stats at default"
+    },
+    "drift": {
+      "normalized": [
+        0,
+        1
+      ],
+      "measured": [
+        7.447039662217055,
+        22.079273100931747
+      ],
+      "unit": "mean measured slide angle (degrees)",
+      "expected_direction_verified": true,
+      "scope": "100 cc with all other stats at default"
+    },
+    "boost": {
+      "normalized": [
+        0,
+        1
+      ],
+      "measured": [
+        80.04283951306877,
+        100.08326370741095
+      ],
+      "unit": "peak boosted km/h",
+      "expected_direction_verified": true,
+      "scope": "100 cc with all other stats at default"
+    },
+    "class_50": {
+      "target_speed_kph": 50.0,
+      "measured_final_speed_kph": 49.53433307860756
+    },
+    "class_150": {
+      "target_speed_kph": 90.0,
+      "measured_final_speed_kph": 89.69592140611438
+    },
+    "class_200": {
+      "target_speed_kph": 110.0,
+      "measured_final_speed_kph": 109.73885457378292
+    }
+  },
+  "all_stat_directions_verified": true
+}

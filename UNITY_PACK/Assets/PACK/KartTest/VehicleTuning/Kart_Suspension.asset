@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 550f5df88a5446b1bc631ea260ce4ca3, type: 3}
   m_Name: Kart_Suspension
   m_EditorClassIdentifier: PhysX5ForUnity::PhysX5ForUnity.PhysxVehicleSuspension
-  travelDistance: 0.05
-  stiffness: 18000
-  damping: 2100
-  sprungMass: 0
+  travelDistance: 0.07
+  stiffness: 11000
+  damping: 1200
+  sprungMass: 49.59112

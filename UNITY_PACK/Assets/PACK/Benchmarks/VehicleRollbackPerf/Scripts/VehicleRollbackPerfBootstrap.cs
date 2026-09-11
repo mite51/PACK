@@ -312,10 +312,18 @@ namespace PACK.Benchmarks
                 Vector3 spawn = new Vector3(x, spawnHeight, z);
                 Quaternion rotation = Quaternion.identity;
 
-                PhysxVehicle vehicle = vehiclePrefab != null
-                    ? SpawnFromPrefab(i, spawn, rotation)
-                    : PackBenchmarkVehicleBuilder.Build(
-                        _boundScene, _vehicleRoot, i, spawn, rotation, showVehicleMeshes);
+                // The benchmark uses the one canonical kart prefab; there is no parallel procedural
+                // rig. Only presentation is optional (showVehicleMeshes); the physics is never
+                // changed for the benchmark.
+                if (vehiclePrefab == null)
+                {
+                    throw new InvalidOperationException(
+                        "VehicleRollbackPerfBootstrap.vehiclePrefab is not set. Assign the canonical " +
+                        "kart prefab (Assets/PACK/Prefabs/Kart_PhysX_Vehicle.prefab); the benchmark no " +
+                        "longer builds a separate procedural vehicle.");
+                }
+
+                PhysxVehicle vehicle = SpawnFromPrefab(i, spawn, rotation);
                 if (vehicle == null || !vehicle.IsFinalized)
                 {
                     throw new InvalidOperationException(
@@ -454,6 +462,11 @@ namespace PACK.Benchmarks
                         command.TargetGear = DirectDriveForwardGear;
                         command.Clutch = 0.0f;
                     }
+
+                    // Shape steer through the one shared kart steering policy (stateless speed taper +
+                    // response multiplier), read from the vehicle's own state so it stays deterministic.
+                    float speedKph = Mathf.Abs(vehicle.GetBodyTelemetry().longitudinalSpeed) * 3.6f;
+                    command.Steer = PACK.KartTest.KartSteeringPolicy.Shape(command.Steer, speedKph);
                     SimVehicleCommands.Apply(vehicle, command);
                 }
             }

@@ -1,0 +1,260 @@
+{
+    "exportedAtUtc": "2026-08-30T20:06:17.0163111Z",
+    "unityVersion": "6000.5.6f1",
+    "sourceScene": "Assets/PACK/KartTest/Scenes/KartRoundTrackTest.unity",
+    "sourceVehiclePrefab": "Assets/PACK/Prefabs/Kart_PhysX_Vehicle.prefab",
+    "stage": "KartRoundTrack.usda",
+    "stabilityVariantStage": "KartRoundTrack2.usda",
+    "stabilityVariantTireFrictionDefault": 1.2000000476837159,
+    "stabilityVariantRearLateralStiffnessGraph": [
+        1.0,
+        8000.0
+    ],
+    "stabilityVariantQueryFiltering": "Suspension queries ignore chassis and physical wheel shapes; wheel shapes ignore the ground surface.",
+    "attachmentReferenceFrame": "Vehicle prim (referenceFrameIsCenterOfMass=false)",
+    "trackCollisionOrientation": "PhysX-queryable outward faces (rightHanded)",
+    "runtimeDriveSchema": "PhysxVehicleDriveStandardAPI",
+    "groundCollisionPrimPath": "/World/OvalTrack_Environment/Track_Ground_PhysicsMesh_049_s0",
+    "trackMeshPrims": 252,
+    "trackCollisionMeshPrims": 193,
+    "vehicleMeshPrims": 46,
+    "wheelCollisionPrims": 4,
+    "spawnPosition": [
+        0.0,
+        1.0851324796676636,
+        20.0
+    ],
+    "spawnRotationQuaternion": [
+        0.0,
+        0.7071068286895752,
+        0.0,
+        0.7071068286895752
+    ],
+    "chassisMassKg": 185.0,
+    "chassisCenterOfMass": [
+        0.0,
+        -0.23453615605831147,
+        0.0
+    ],
+    "chassisHalfExtents": [
+        0.7119203805923462,
+        0.5211914777755737,
+        1.2486799955368043
+    ],
+    "chassisMomentOfInertia": [
+        112.90194702148438,
+        127.40533447265625,
+        48.0057258605957
+    ],
+    "wheelBaseM": 2.014000415802002,
+    "trackWidthM": 1.6180002689361573,
+    "standardDriveEnginePeakTorqueNm": 128.0,
+    "maxBrakeTorqueNm": 650.0,
+    "maxHandbrakeTorqueNm": 850.0,
+    "maxSteerAngleDeg": 29.0,
+    "tireFrictionDefault": 1.100000023841858,
+    "vehicleLowSpeedSubsteps": 3,
+    "vehicleHighSpeedSubsteps": 3,
+    "wheels": [
+        {
+            "name": "Wheel0_FrontLeft",
+            "wheelIndex": 0,
+            "axle": 0,
+            "indexInAxle": 0,
+            "driven": false,
+            "steering": true,
+            "handbrake": false,
+            "localPosition": [
+                -0.8090002536773682,
+                -0.5301321148872376,
+                0.9342542886734009
+            ],
+            "suspensionFramePosition": [
+                -0.8090002536773682,
+                -0.5043584108352661,
+                0.9342542886734009
+            ],
+            "radiusM": 0.47500038146972659,
+            "widthM": 0.5000027418136597,
+            "massKg": 6.5,
+            "moiKgM2": 0.7332824468612671,
+            "dampingRate": 0.2800000011920929,
+            "suspensionTravelM": 0.07000000029802323,
+            "springStrengthNm": 11000.0,
+            "springDamperRateNsM": 1200.0,
+            "sprungMassKg": 49.591121673583987,
+            "staticJounceM": 0.0442262664437294,
+            "nominalDroopFromFrameM": 0.025773733854293824,
+            "tireLateralStiffnessGraph": [
+                1.25,
+                6500.0
+            ],
+            "tireLongitudinalStiffnessN": 50000.0,
+            "tireRestLoadN": 486.4889221191406,
+            "tireFrictionVsSlip": [
+                0.0,
+                1.149999976158142,
+                0.20000000298023225,
+                1.2799999713897706,
+                0.4000000059604645,
+                1.159999966621399
+            ],
+            "unityLoadFilter": [
+                0.0,
+                0.0,
+                3.0,
+                3.0
+            ]
+        },
+        {
+            "name": "Wheel1_FrontRight",
+            "wheelIndex": 1,
+            "axle": 0,
+            "indexInAxle": 1,
+            "driven": false,
+            "steering": true,
+            "handbrake": false,
+            "localPosition": [
+                0.8090000152587891,
+                -0.5301321148872376,
+                0.934253990650177
+            ],
+            "suspensionFramePosition": [
+                0.8090000152587891,
+                -0.5043584108352661,
+                0.934253990650177
+            ],
+            "radiusM": 0.47500038146972659,
+            "widthM": 0.5000027418136597,
+            "massKg": 6.5,
+            "moiKgM2": 0.7332824468612671,
+            "dampingRate": 0.2800000011920929,
+            "suspensionTravelM": 0.07000000029802323,
+            "springStrengthNm": 11000.0,
+            "springDamperRateNsM": 1200.0,
+            "sprungMassKg": 49.591121673583987,
+            "staticJounceM": 0.0442262664437294,
+            "nominalDroopFromFrameM": 0.025773733854293824,
+            "tireLateralStiffnessGraph": [
+                1.25,
+                6500.0
+            ],
+            "tireLongitudinalStiffnessN": 50000.0,
+            "tireRestLoadN": 486.4889221191406,
+            "tireFrictionVsSlip": [
+                0.0,
+                1.149999976158142,
+                0.20000000298023225,
+                1.2799999713897706,
+                0.4000000059604645,
+                1.159999966621399
+            ],
+            "unityLoadFilter": [
+                0.0,
+                0.0,
+                3.0,
+                3.0
+            ]
+        },
+        {
+            "name": "Wheel2_RearLeft",
+            "wheelIndex": 2,
+            "axle": 1,
+            "indexInAxle": 0,
+            "driven": true,
+            "steering": false,
+            "handbrake": true,
+            "localPosition": [
+                -0.8090000152587891,
+                -0.5301321148872376,
+                -1.079746127128601
+            ],
+            "suspensionFramePosition": [
+                -0.8090000152587891,
+                -0.49823909997940066,
+                -1.079746127128601
+            ],
+            "radiusM": 0.47500038146972659,
+            "widthM": 0.5000027418136597,
+            "massKg": 6.5,
+            "moiKgM2": 0.7332824468612671,
+            "dampingRate": 0.2800000011920929,
+            "suspensionTravelM": 0.07999999821186066,
+            "springStrengthNm": 8750.0,
+            "springDamperRateNsM": 1000.0,
+            "sprungMassKg": 42.908878326416019,
+            "staticJounceM": 0.04810698330402374,
+            "nominalDroopFromFrameM": 0.031893014907836917,
+            "tireLateralStiffnessGraph": [
+                1.0,
+                7200.0
+            ],
+            "tireLongitudinalStiffnessN": 50000.0,
+            "tireRestLoadN": 420.9361267089844,
+            "tireFrictionVsSlip": [
+                0.0,
+                1.2999999523162842,
+                0.20000000298023225,
+                1.3799999952316285,
+                0.4000000059604645,
+                1.2999999523162842
+            ],
+            "unityLoadFilter": [
+                0.0,
+                0.0,
+                3.0,
+                3.0
+            ]
+        },
+        {
+            "name": "Wheel3_RearRight",
+            "wheelIndex": 3,
+            "axle": 1,
+            "indexInAxle": 1,
+            "driven": true,
+            "steering": false,
+            "handbrake": true,
+            "localPosition": [
+                0.8090002536773682,
+                -0.5301321148872376,
+                -1.0797466039657593
+            ],
+            "suspensionFramePosition": [
+                0.8090002536773682,
+                -0.49823909997940066,
+                -1.0797466039657593
+            ],
+            "radiusM": 0.47500038146972659,
+            "widthM": 0.5000027418136597,
+            "massKg": 6.5,
+            "moiKgM2": 0.7332824468612671,
+            "dampingRate": 0.2800000011920929,
+            "suspensionTravelM": 0.07999999821186066,
+            "springStrengthNm": 8750.0,
+            "springDamperRateNsM": 1000.0,
+            "sprungMassKg": 42.908878326416019,
+            "staticJounceM": 0.04810698330402374,
+            "nominalDroopFromFrameM": 0.031893014907836917,
+            "tireLateralStiffnessGraph": [
+                1.0,
+                7200.0
+            ],
+            "tireLongitudinalStiffnessN": 50000.0,
+            "tireRestLoadN": 420.9361267089844,
+            "tireFrictionVsSlip": [
+                0.0,
+                1.2999999523162842,
+                0.20000000298023225,
+                1.3799999952316285,
+                0.4000000059604645,
+                1.2999999523162842
+            ],
+            "unityLoadFilter": [
+                0.0,
+                0.0,
+                3.0,
+                3.0
+            ]
+        }
+    ]
+}
