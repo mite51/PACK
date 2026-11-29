@@ -54,7 +54,8 @@ namespace PACK.KartTest.Network
             _effects = new KartEffects[_vehicles.Length];
             for (int slot = 0; slot < _vehicles.Length; ++slot)
             {
-                _adapters[slot] = new KartNativeAdapter(_vehicles[slot], new KartStats());
+                // Same feel as the local test scene. A code constant, so every peer simulates identically.
+                _adapters[slot] = new KartNativeAdapter(_vehicles[slot], new KartStats(), KartHandling.Loose);
                 _effects[slot] = _vehicles[slot].GetComponent<KartEffects>() ?? _vehicles[slot].gameObject.AddComponent<KartEffects>();
             }
 

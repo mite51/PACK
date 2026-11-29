@@ -24,12 +24,12 @@ namespace PACK.KartTest
             vehicle.ackermannEnabled = false;
         }
 
-        public KartNativeAdapter(PhysxVehicle vehicle, KartStats stats)
+        public KartNativeAdapter(PhysxVehicle vehicle, KartStats stats, KartHandling handling = null)
         {
             if (!vehicle.IsFinalized || vehicle.Wheels.Count != 4)
                 throw new InvalidOperationException("Arcade controller requires a finalized four-wheel PhysX vehicle.");
             Vehicle = vehicle;
-            Controller = new KartArcadeController(stats);
+            Controller = new KartArcadeController(stats, handling);
             ConfigureNative();
         }
 

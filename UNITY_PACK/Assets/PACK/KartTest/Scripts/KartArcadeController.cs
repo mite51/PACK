@@ -63,13 +63,16 @@ namespace PACK.KartTest
         public KartControllerState State { get; private set; }
         public KartOutput Output { get; private set; }
         public float FuelFraction => Mathf.Clamp01(State.Fuel / Tune.BoostCapacity);
-        public KartArcadeController(KartStats stats) { Tune = new KartTune(stats); Reset(); }
+        /// <summary>Feel overrides; <see cref="KartHandling.Reference"/> keeps Python parity.</summary>
+        public KartHandling Handling { get; set; }
+        public KartArcadeController(KartStats stats, KartHandling handling = null)
+        { Tune = new KartTune(stats); Handling = handling ?? KartHandling.Reference; Reset(); }
         public void Reset() { State = new KartControllerState { Fuel = Tune.BoostCapacity }; Output = default; }
 
         public KartOutput Step(KartBodyState body, KartInput input, float dt)
         {
             if (!(dt > 0) || float.IsInfinity(dt)) throw new ArgumentOutOfRangeException(nameof(dt));
-            var s = State; var t = Tune;
+            var s = State; var t = Tune; var h = Handling;
             var o = new KartOutput();
             float speed = body.Speed, forwardSpeed = body.ForwardSpeed;
             float raw = Mathf.Clamp(input.Steer, -1, 1), handbrake = Mathf.Clamp01(input.Handbrake);
@@ -133,7 +136,7 @@ namespace PACK.KartTest
             s.RearGrip = Mathf.MoveTowards(s.RearGrip, handbrake > 0 && grounded ? 1 - .78f * handbrake * t.Assists : 1,
                 (handbrake > 0 ? 6 : 3) * dt);
             o.Drifting = s.DriftDirection != 0;
-            o.SteeringLimit = t.SteeringLimit(speed);
+            o.SteeringLimit = t.SteeringLimit(speed, h);
             float turn = o.Drifting ? s.DriftDirection * (.72f + .28f * raw * s.DriftDirection) : raw;
             s.Steer = Mathf.MoveTowards(s.Steer, turn * o.SteeringLimit,
                 KartTune.MaxSteer * (raw != 0 ? t.SteerResponse : 2 * t.RecoveryResponse) * dt);
@@ -151,11 +154,17 @@ namespace PACK.KartTest
                 if (brake > 0 && speed > 0) o.BrakeForce = KartTune.Mass * Mathf.Min(t.BrakeAssist * brake * t.Assists, speed / 3.6f / dt);
                 if (o.Boosting && speed < cap && brake == 0)
                     o.BoostForce = KartTune.Mass * (t.BoostAccel + t.BoostPunch * Mathf.Clamp01(1 - o.BoostAge / .25f)) * Mathf.Clamp01((cap - speed) / 3) * t.Assists * duty;
-                o.Torque = Vector3.up * KartTune.YawInertia * Mathf.Clamp((o.DesiredYaw - body.Angular.y) * t.SteerResponse, -7, 7) * t.Assists;
+                float yawError = o.DesiredYaw - body.Angular.y;
+                // Over-rotating in the steered direction: optionally let the kart keep rotating instead of
+                // pulling it back to the kinematic yaw rate. Recovery with the stick centred is unchanged.
+                if (h.CounterOversteer != 1 && Mathf.Abs(raw) > .1f && body.Angular.y * raw > 0 && yawError * raw < 0)
+                    yawError *= h.CounterOversteer;
+                o.Torque = Vector3.up * KartTune.YawInertia * Mathf.Clamp(yawError * t.SteerResponse, -7, 7) * t.Assists;
                 float targetSide = o.Drifting ? -s.DriftDirection * Mathf.Abs(forwardSpeed) * Mathf.Tan(t.DriftAngle) : 0;
                 if (o.HandbrakeSliding) targetSide = -s.HandbrakeDirection * Mathf.Abs(forwardSpeed) * Mathf.Tan(t.HandbrakeAngle) * handbrake;
                 float sideLimit = o.HandbrakeSliding ? Mathf.Max(t.LateralAccel, 16) : t.LateralAccel;
                 float sideAccel = Mathf.Clamp((targetSide - body.SideSpeed) * (o.Drifting || o.HandbrakeSliding ? 3 : t.RecoveryResponse), -sideLimit, sideLimit);
+                if (!o.Drifting && !o.HandbrakeSliding) sideAccel *= h.SlipRecovery;
                 o.LateralForce = body.Right * KartTune.Mass * sideAccel * t.Assists;
                 float response = Mathf.Max(t.UprightResponse, o.Boosting || s.HandbrakeRecovery > 0 ? 14 : 0);
                 if (response > 0)

@@ -15,6 +15,8 @@ namespace PACK.KartTest
         public KartStats stats = new KartStats();
         [Tooltip("Optional versioned JSON profile, compatible with ovphysx_tuner.")]
         public TextAsset initialProfile;
+        [Tooltip("Unity-side feel overrides on top of the stats. All-default values reproduce the Python reference.")]
+        public KartHandling handling = KartHandling.Loose;
         public Transform steeringWheelPivot;
         public Vector3 steeringWheelAxisLocal = Vector3.forward;
         public float steeringWheelDegrees = 210;
@@ -125,7 +127,7 @@ namespace PACK.KartTest
                 Quaternion resetRotation = Quaternion.Euler(resetEulerAngles);
                 vehicle.transform.SetPositionAndRotation(resetPosition, resetRotation);
                 vehicle.Recreate();
-                Adapter = new KartNativeAdapter(vehicle, stats);
+                Adapter = new KartNativeAdapter(vehicle, stats, handling);
                 // Recreate starts the native actor at the origin; move the actor as well as its visual.
                 SimBody.Teleport(Adapter.Actor, resetPosition, resetRotation, Vector3.zero, Vector3.zero);
                 if (_effects != null) _effects.Clear();
@@ -156,7 +158,7 @@ namespace PACK.KartTest
             }
             if (Adapter == null) return;
             var c = Adapter.Controller; var o = c.Output; var body = Adapter.ReadBody();
-            GUILayout.BeginArea(new Rect(14, 14, 370, 650), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(14, 14, 370, 820), GUI.skin.box);
             GUILayout.BeginHorizontal();
             GUILayout.Label($"KART TUNER   {stats.engine_cc} cc   {body.Speed:0.0} km/h");
             bool hideRequested = GUILayout.Button("Hide", GUILayout.Width(55));
@@ -185,6 +187,19 @@ namespace PACK.KartTest
                 GUI.changed |= previousChanged;
                 if (_sliderPending && Event.current.rawType == EventType.MouseUp)
                 { _sliderPending = false; ApplyStats(_staged); }
+                // Handling overrides apply live (the controller holds this instance); no reset needed.
+                GUILayout.Space(4);
+                GUILayout.Label($"Handling   steer limit at speed {o.SteeringLimit * Mathf.Rad2Deg:0.0}°");
+                bool handlingChanged = GUI.changed; GUI.changed = false;
+                Slider("Steer floor", ref handling.SteerLimitFloor, 0, 1);
+                Slider("Steer grip ×", ref handling.SteerLimitGripScale, .5f, 4);
+                Slider("Counter-oversteer", ref handling.CounterOversteer, 0, 1);
+                Slider("Slip recovery", ref handling.SlipRecovery, 0, 1);
+                GUI.changed |= handlingChanged; // handling edits must not schedule a stat apply/reset
+                GUILayout.BeginHorizontal();
+                if (GUILayout.Button("Loose handling")) SetHandling(KartHandling.Loose);
+                if (GUILayout.Button("Reference handling")) SetHandling(KartHandling.Reference);
+                GUILayout.EndHorizontal();
                 GUILayout.BeginHorizontal();
                 if (GUILayout.Button("Apply / reset")) ApplyStats(_staged);
                 if (GUILayout.Button("Default")) ApplyStats(new KartStats());
@@ -203,10 +218,15 @@ namespace PACK.KartTest
             GUILayout.EndArea();
             if (hideRequested) _showTuning = false;
         }
-        private static void Slider(string label, ref float value)
+        private static void Slider(string label, ref float value, float min = 0, float max = 1)
         {
             GUILayout.BeginHorizontal(); GUILayout.Label($"{label}  {value:0.00}", GUILayout.Width(135));
-            value = GUILayout.HorizontalSlider(value, 0, 1); GUILayout.EndHorizontal();
+            value = GUILayout.HorizontalSlider(value, min, max); GUILayout.EndHorizontal();
+        }
+        private void SetHandling(KartHandling value)
+        {
+            handling = value.Copy();
+            if (Adapter != null) Adapter.Controller.Handling = handling;
         }
         private void TryProfile(Action action)
         { try { action(); } catch (Exception e) { _message = e.Message; Debug.LogWarning(e.Message); } }

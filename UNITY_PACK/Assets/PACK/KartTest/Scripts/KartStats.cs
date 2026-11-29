@@ -77,7 +77,35 @@ namespace PACK.KartTest
             UprightResponse = 14 * Mathf.Max(g, Mathf.Max(a, b));
             LaunchAssist = 6 * a; BrakeAssist = 12 * b; Assists = stats.assists;
         }
-        public float SteeringLimit(float speedKph) => Mathf.Min(MaxSteer,
-            Mathf.Atan(LateralAccel * Wheelbase / Mathf.Max(Mathf.Pow(speedKph / 3.6f, 2), .25f)));
+        public float SteeringLimit(float speedKph) => SteeringLimit(speedKph, KartHandling.Reference);
+
+        /// <summary>
+        /// Grip-based wheel-angle limit: the angle whose kinematic lateral acceleration equals
+        /// LateralAccel, so it falls off as 1/v². Handling can scale that grip and floor the result.
+        /// </summary>
+        public float SteeringLimit(float speedKph, KartHandling handling) => Mathf.Max(handling.SteerLimitFloor * MaxSteer,
+            Mathf.Min(MaxSteer, Mathf.Atan(handling.SteerLimitGripScale * LateralAccel * Wheelbase / Mathf.Max(Mathf.Pow(speedKph / 3.6f, 2), .25f))));
+    }
+
+    /// <summary>
+    /// Handling overrides layered on top of the stat mapping. <see cref="Reference"/> reproduces Python
+    /// revision 5 exactly; anything else is a Unity-side feel adjustment. Every peer simulating a kart
+    /// must use the same values, and they must not change mid-simulation if determinism matters.
+    /// </summary>
+    [Serializable]
+    public sealed class KartHandling
+    {
+        [Tooltip("Minimum steer angle at any speed, as a fraction of the 29° lock. 0 = reference (limit falls off as 1/v²).")]
+        [Range(0, 1)] public float SteerLimitFloor;
+        [Tooltip("Multiplier on the lateral grip used to compute the speed steering limit. 1 = reference.")]
+        [Range(.5f, 4)] public float SteerLimitGripScale = 1;
+        [Tooltip("How strongly the yaw assist resists yaw beyond the steered rate while steering into the turn. 1 = reference (full counter-steer), 0 = lets the kart over-rotate.")]
+        [Range(0, 1)] public float CounterOversteer = 1;
+        [Tooltip("Scale on the force pulling sideways slip back to zero outside drift/handbrake. 1 = reference.")]
+        [Range(0, 1)] public float SlipRecovery = 1;
+
+        public static KartHandling Reference => new KartHandling();
+        public static KartHandling Loose => new KartHandling { SteerLimitFloor = .35f, SteerLimitGripScale = 1.5f, CounterOversteer = .25f, SlipRecovery = .5f };
+        public KartHandling Copy() => (KartHandling)MemberwiseClone();
     }
 }
