@@ -24,6 +24,8 @@ namespace PACK.KartTest
         public Vector3 resetPosition;
         public Vector3 resetEulerAngles = new Vector3(0, 90, 0);
         public float autoResetBelowY = -3;
+        [Tooltip("Interpolate the kart's rendered pose between 120 Hz physics ticks (sets the vehicle's PhysX interpolation).")]
+        public bool interpolateVisual = true;
         public float throttle, brake, handbrake, steer;
         public KartNativeAdapter Adapter { get; private set; }
         public KartInput Input { get; private set; }
@@ -52,6 +54,7 @@ namespace PACK.KartTest
             if (initialProfile != null) stats = KartStats.FromJson(initialProfile.text);
             _staged = stats.Copy();
             if (enabled) _effects = GetComponent<KartEffects>() ?? gameObject.AddComponent<KartEffects>();
+            vehicle.interpolation = interpolateVisual ? PhysxInterpolationMode.Interpolate : PhysxInterpolationMode.None;
             if (steeringWheelPivot != null) _wheelRest = steeringWheelPivot.localRotation;
             vehicle.CollectWheels();
             _wheelPositions = new Vector3[vehicle.Wheels.Count];
@@ -130,6 +133,7 @@ namespace PACK.KartTest
                 Adapter = new KartNativeAdapter(vehicle, stats, handling);
                 // Recreate starts the native actor at the origin; move the actor as well as its visual.
                 SimBody.Teleport(Adapter.Actor, resetPosition, resetRotation, Vector3.zero, Vector3.zero);
+                vehicle.SnapInterpolation();
                 if (_effects != null) _effects.Clear();
                 _settleSteps = KartStats.TickRate; SimulationTime = 0;
             }
